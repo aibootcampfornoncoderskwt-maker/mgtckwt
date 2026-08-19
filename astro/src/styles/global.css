@@ -307,6 +307,14 @@ button {
   background: var(--c-warm);
   border-bottom: 1px solid var(--c-hair);
   transition: box-shadow 0.3s;
+  /* The topbar/header-inner height-collapse below is a real layout
+     shift on this sticky, in-flow element. Without this, the browser's
+     scroll anchoring compensates scrollY to hide that shift visually,
+     which can retrace scrollY back across the JS scroll threshold
+     mid-transition and cause the collapse/expand class to flicker.
+     Hysteresis in header.ts's scroll handler covers browsers without
+     overflow-anchor support; this addresses the shift at its source. */
+  overflow-anchor: none;
 }
 .site-header.scrolled {
   box-shadow: 0 10px 32px rgba(11, 31, 51, 0.09);
@@ -960,17 +968,6 @@ button {
   height: 100%;
   object-fit: cover;
   filter: var(--grade);
-}
-.hero-media-tag {
-  position: absolute;
-  left: 64px;
-  bottom: 18px;
-  background: rgba(11, 31, 51, 0.82);
-  color: #dce3e8;
-  padding: 8px 12px;
-  border-radius: 2px;
-  letter-spacing: 0.14em;
-  z-index: 2;
 }
 .trust-wrap {
   border-top: 1px solid var(--c-hair);
@@ -2688,9 +2685,6 @@ button {
     position: relative;
     order: 2;
     clip-path: none;
-  }
-  .hero-media-tag {
-    left: 16px;
   }
   .hero::before {
     display: none;

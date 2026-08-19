@@ -102,3 +102,9 @@ export const OVERFLOW_WIDTHS = [
 // This list spans both sides of that boundary.
 export const HEADER_OVERLAP_WIDTHS = [1181, 1200, 1250, 1280, 1300, 1350, 1366, 1380, 1400, 1440, 1600];
 export const DESKTOP_NAV_MIN_WIDTH = 1350;
+
+// Widths required for the header scroll-stability (hysteresis) regression
+// suite — spans well above and below the 1350px nav breakpoint since the
+// bug is about header height-collapse geometry, not nav layout, so it
+// must be verified on both sides of that unrelated boundary.
+export const HEADER_SCROLL_WIDTHS = [1600, 1440, 1350, 1349, 1280, 1180, 1024, 768, 430, 390, 360];

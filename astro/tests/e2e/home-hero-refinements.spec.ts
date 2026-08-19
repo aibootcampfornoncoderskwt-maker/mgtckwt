@@ -27,9 +27,25 @@ test.describe("Vertical hero-image label", () => {
     await expect(page.locator(".svc-spot .v-label")).toHaveCount(1);
   });
 
-  test("coordinate badge is still present", async ({ page }) => {
+});
+
+test.describe("Hero coordinate badge", () => {
+  test("no longer exists on the homepage hero", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".hero-media-tag")).toContainText("Fahaheel, Kuwait");
+    await expect(page.locator(".hero-media-tag")).toHaveCount(0);
+    const text = await page.locator(".hero-media").textContent();
+    expect(text).not.toContain("29.09");
+    expect(text).not.toContain("Fahaheel");
+  });
+
+  test("removal leaves no empty container or stray absolute-position artifact", async ({ page }) => {
+    await page.goto("/");
+    // Every remaining direct child of .hero-media should be an
+    // intentional element (the image-clip wrapper) — nothing empty
+    // left behind where the badge used to sit.
+    const childCount = await page.locator(".hero-media > *").count();
+    expect(childCount).toBe(1);
+    await expect(page.locator(".hero-media > *").first()).toHaveClass(/hero-media-clip/);
   });
 });
 
