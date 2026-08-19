@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import { SERVICES } from "../../data/services";
+import { CONTACT } from "../../data/contact";
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props;
+const related = s.related.map((slug: string) => SERVICES.find((x) => x.slug === slug)).filter(Boolean);
+---
+
+<BaseLayout title={`${s.title} | MGTC Kuwait`} description={s.intro} image={s.img}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><a href="/services">Services</a><span class="sep">/</span><span class="cur"
+          >{s.title}</span>
+      </nav>
+    </div>
+  </section>
+  <section class="section" style="padding-top:clamp(32px,4vw,64px)">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-media" data-clip><img src={s.img} alt={s.title} /></div>
+        <div class="detail-info">
+          <p class="mono cat">{s.group}</p>
+          <h1>{s.title}</h1>
+          <p class="ov">{s.intro}</p>
+          <p class="mono" style="margin-bottom:10px">What the service covers</p>
+          <ul class="app-list">
+            {
+              s.covers.map((c: string) => (
+                <li>
+                  <i data-lucide="check" class="lic" />
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mono" style="margin-bottom:10px">Relevant environments</p>
+          <ul class="app-list">
+            {
+              s.apps.map((a: string) => (
+                <li>
+                  <i data-lucide="check" class="lic" />
+                  {a}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="detail-ctas">
+            <a class="btn btn-primary" href="/contact?type=service">Request Service <i data-lucide="arrow-right" class="lic"></i></a>
+            <a class="btn btn-outline" href={`tel:${CONTACT.tel}`}>Call {CONTACT.phone}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="related-sec section">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:36px">
+        <div>
+          <Eyebrow idx="—" label="Related services" />
+          <h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2.2rem)">Continue exploring</h2>
+        </div>
+      </div>
+      <div class="p-grid">
+        {
+          related.map((r: any) => (
+            <article class="p-card">
+              <a class="p-card-media" href={`/services/${r.slug}`}>
+                <>
+                  <img loading="lazy" src={r.img} alt={r.title} />
+                  <span class="p-card-cat mono">{r.group}</span>
+                </>
+              </a>
+              <div class="p-card-body">
+                <h3>
+                  <a href={`/services/${r.slug}`}>{r.title}</a>
+                </h3>
+                <p>{r.intro}</p>
+                <div class="p-card-actions">
+                  <a class="link-arrow" href={`/services/${r.slug}`}>
+                    View Service <i data-lucide="arrow-up-right" class="lic" />
+                  </a>
+                  <a class="link-quiet" href="/contact?type=service">
+                    Request Service
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

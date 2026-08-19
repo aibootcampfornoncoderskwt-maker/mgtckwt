@@ -1,0 +1,32 @@
+---
+import SecHead from "../SecHead.astro";
+import { INDUSTRIES } from "../../data/industries";
+---
+
+<section class="section">
+  <div class="container">
+    <SecHead
+      idx="06"
+      label="Industries & Applications"
+      h2="Built for demanding operations."
+      lead="MGTC supports the operational environments where material handling and facility systems matter most."
+      tag="SECTORS"
+    />
+    <div class="ind-grid">
+      {
+        INDUSTRIES.map((ind, i) => (
+          <figure class="ind-tile">
+            <img loading="lazy" src={ind.img} alt={`${ind.t} environment`} />
+            <figcaption>
+              <>
+                <span class="i-idx">0{i + 1}</span>
+                <h3>{ind.t}</h3>
+                <p>{ind.d}</p>
+              </>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

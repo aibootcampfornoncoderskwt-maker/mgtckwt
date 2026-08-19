@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import Marquee from "../components/home/Marquee.astro";
+import Deliverables from "../components/home/Deliverables.astro";
+import Showcase from "../components/home/Showcase.astro";
+import ServiceSpotlight from "../components/home/ServiceSpotlight.astro";
+import PartsMosaic from "../components/home/PartsMosaic.astro";
+import WarehouseSchematic from "../components/home/WarehouseSchematic.astro";
+import Industries from "../components/home/Industries.astro";
+import RentalBand from "../components/home/RentalBand.astro";
+import WhyMgtc from "../components/home/WhyMgtc.astro";
+import Process from "../components/home/Process.astro";
+import Faq from "../components/home/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import ContactStrip from "../components/home/ContactStrip.astro";
+---
+
+<BaseLayout
+  title="MGTC Kuwait | Material Handling, Forklift & Warehouse Solutions"
+  description="Material handling equipment, forklift service, spare parts, batteries, industrial tyres, warehouse systems and equipment rental in Kuwait."
+>
+  <Hero />
+  <Marquee />
+  <Deliverables />
+  <Showcase />
+  <ServiceSpotlight />
+  <PartsMosaic />
+  <WarehouseSchematic />
+  <Industries />
+  <RentalBand />
+  <WhyMgtc />
+  <Process />
+  <Faq />
+  <CtaBand />
+  <ContactStrip />
+
+  <script>
+    import "../scripts/hero";
+    import "../scripts/showcase";
+    import "../scripts/service-spotlight";
+    import "../scripts/schematic";
+    import "../scripts/faq";
+  </script>
+</BaseLayout>

@@ -1,0 +1,172 @@
+---
+import { CONTACT } from "../data/contact";
+
+const topSeg = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
+const isActive = (nav: string) => topSeg === nav;
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="container topbar-in">
+      <span style="display:flex;gap:22px;align-items:center">
+        <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
+        <a href={`mailto:${CONTACT.email}`}><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a>
+        <span style="display:inline-flex;gap:7px;align-items:center"><i data-lucide="map-pin" class="lic"></i>{CONTACT.loc}</span>
+      </span>
+      <span class="topbar-right"><span>Equipment · Parts · Service · Systems</span></span>
+    </div>
+  </div>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="MGTC — Home">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo" src="/mgtc-logo.png" alt="MGTC — Modern Global Technologies Company" width="434" height="150" />
+      </span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-tag">Material Handling &amp; Warehouse Solutions</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li class="has-menu">
+          <button class="nav-btn" data-menu="products" aria-expanded="false">Products <i data-lucide="chevron-down" class="lic"></i></button
+          >
+          <div class="mega-panel" role="region" aria-label="Products menu">
+            <div class="mega-inner" style="grid-template-columns:1.5fr .8fr .9fr">
+              <div class="mega-group">
+                <h4>Material Handling Equipment</h4>
+                <p class="mega-sub">Counterbalance, reach, stacking, picking and access equipment.</p>
+                <div class="mega-links">
+                  <a href="/products/diesel-forklifts">Diesel Forklifts</a>
+                  <a href="/products/lpg-petrol-forklift-trucks">LPG / Petrol Forklift Trucks</a>
+                  <a href="/products/internal-combustion-forklifts">Internal Combustion Forklifts</a>
+                  <a href="/products/electric-counterbalance-trucks">Electric Counterbalance Trucks</a>
+                  <a href="/products/electric-reach-trucks">Electric Reach Trucks</a>
+                  <a href="/products/electric-tri-lateral-stackers">Electric Tri-Lateral Stackers / VNA</a>
+                  <a href="/products/electric-high-lift-order-pickers">Electric High Lift Order Pickers</a>
+                  <a href="/products/electric-platform-scissor-lifts">Electric Platform Scissor Lifts</a>
+                  <a href="/products/electric-pedestrian-pallet-trucks">Electric Pedestrian Pallet Trucks</a>
+                  <a href="/products/electric-stackers">Electric Stackers</a>
+                  <a href="/products/hand-pallet-jacks">Hand Pallet Jacks</a>
+                </div>
+              </div>
+              <div class="mega-group">
+                <h4>Warehouse Equipment</h4>
+                <p class="mega-sub">Systems and support equipment for the facility.</p>
+                <div class="mega-links single">
+                  <a href="/solutions">Conveyor Systems</a>
+                  <a href="/products">Material Handling Equipment</a>
+                  <a href="/solutions">Warehouse Support Equipment</a>
+                </div>
+              </div>
+              <a class="mega-feature" href="/products/electric-reach-trucks">
+                <img
+                  src="/images/solutions-material-handling.png"
+                  alt="Electric reach truck working in a narrow warehouse aisle"
+                  loading="lazy"
+                />
+                <figcaption><span class="mono">Featured</span>Electric Reach Trucks — built for high racking</figcaption>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="has-menu">
+          <button class="nav-btn" data-menu="services" aria-expanded="false">Services <i data-lucide="chevron-down" class="lic"></i></button
+          >
+          <div class="mega-panel" role="region" aria-label="Services menu">
+            <div class="mega-inner" style="grid-template-columns:1fr 1fr 1fr .9fr">
+              <div class="mega-group">
+                <h4>Forklift Services</h4>
+                <p class="mega-sub">Maintenance and repair for electric, diesel and LPG trucks.</p>
+                <div class="mega-links single">
+                  <a href="/services/forklift-service">Forklift Repair</a>
+                  <a href="/services/preventive-maintenance">Preventive Maintenance</a>
+                  <a href="/services/forklift-service">Electric Forklift Service</a>
+                  <a href="/services/forklift-service">Diesel Forklift Service</a>
+                  <a href="/services/forklift-service">LPG Forklift Service</a>
+                </div>
+              </div>
+              <div class="mega-group">
+                <h4>Industrial Services</h4>
+                <p class="mega-sub">Dock, door, conveyor and facility support.</p>
+                <div class="mega-links single">
+                  <a href="/services/dock-door-service">Industrial Dock &amp; Door Service</a>
+                  <a href="/services/conveyor-installation">Warehouse Conveyor Installation</a>
+                  <a href="/services/cctv-security">CCTV Installation</a>
+                  <a href="/services/building-management-systems">Building Management Systems</a>
+                  <a href="/services/pvc-curtains">PVC Cold Room Curtains</a>
+                </div>
+              </div>
+              <div class="mega-group">
+                <h4>Warehouse Technology</h4>
+                <p class="mega-sub">Inventory control and warehouse systems.</p>
+                <div class="mega-links single">
+                  <a href="/solutions">Warehouse Inventory Solutions</a>
+                  <a href="/solutions">WMS</a>
+                  <a href="/solutions">WCS</a>
+                </div>
+              </div>
+              <div class="mega-cta">
+                <div>
+                  <h4
+                    style="font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7E93A5;margin-bottom:12px"
+                  >
+                    Need a technician?
+                  </h4>
+                  <p>Servicing and repair support for electric, diesel and LPG forklifts.</p>
+                </div>
+                <a class="btn btn-primary btn-sm" href="/contact?type=service">Request Service</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="has-menu">
+          <button class="nav-btn" data-menu="parts" aria-expanded="false">Spare Parts <i data-lucide="chevron-down" class="lic"></i></button
+          >
+          <div class="mega-panel" role="region" aria-label="Spare parts menu">
+            <div class="mega-inner" style="grid-template-columns:1.4fr .9fr">
+              <div class="mega-group">
+                <h4>Parts &amp; Components</h4>
+                <p class="mega-sub">Parts support to keep equipment in service.</p>
+                <div class="mega-links">
+                  <a href="/spare-parts?s=forklift-parts">Forklift Spare Parts</a>
+                  <a href="/spare-parts?s=batteries">Forklift Batteries</a>
+                  <a href="/spare-parts?s=chargers">Forklift Chargers</a>
+                  <a href="/spare-parts?s=tyres">Industrial Tyres</a>
+                  <a href="/spare-parts?s=components">Electrical Components</a>
+                  <a href="/spare-parts?s=components">Maintenance Parts</a>
+                  <a href="/spare-parts?s=forklift-parts">Material Handling Parts</a>
+                </div>
+              </div>
+              <div class="mega-cta">
+                <div>
+                  <h4
+                    style="font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7E93A5;margin-bottom:12px"
+                  >
+                    Looking for a part?
+                  </h4>
+                  <p>Send your equipment details or a part photo and our team will review your enquiry.</p>
+                </div>
+                <a class="btn btn-primary btn-sm" href="/contact?type=parts">Request a Part</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" class:list={[{ active: isActive("solutions") }]} data-nav="solutions" href="/solutions">Solutions</a></li>
+        <li>
+          <a class="nav-link" class:list={[{ active: isActive("equipment-rental") }]} data-nav="equipment-rental" href="/equipment-rental"
+            >Equipment Rental</a>
+        </li>
+        <li><a class="nav-link" class:list={[{ active: isActive("about") }]} data-nav="about" href="/about">About</a></li>
+        <li><a class="nav-link" class:list={[{ active: isActive("contact") }]} data-nav="contact" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC on ${CONTACT.phone}`}
+        ><i data-lucide="phone" class="lic"></i><span>{CONTACT.phone}</span></a
+      >
+      <a class="btn btn-primary btn-sm" href="/contact?type=equipment">Request a Quote</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"
+        ><span></span><span></span></button
+      >
+    </div>
+  </div>
+</header>

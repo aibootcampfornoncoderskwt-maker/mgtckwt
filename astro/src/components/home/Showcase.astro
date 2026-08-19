@@ -1,0 +1,49 @@
+---
+import SecHead from "../SecHead.astro";
+import { SHOWCASE } from "../../data/showcase";
+import { getProduct } from "../../data/products";
+
+const first = getProduct(SHOWCASE[0].slug)!;
+---
+
+<section class="section showcase">
+  <div class="container">
+    <SecHead
+      idx="02"
+      label="Material handling"
+      h2="Equipment built around the way your operation moves."
+      lead="Browse the main equipment categories MGTC supplies — from counterbalance forklifts to access platforms."
+      tag="CATALOGUE"
+    />
+    <div class="show-tabs" role="tablist" aria-label="Equipment categories">
+      {
+        SHOWCASE.map((s, i) => (
+          <button class:list={["eq-tab", { active: i === 0 }]} role="tab" aria-selected={i === 0} data-eq={i}>
+            <span class="t-idx">0{i + 1}</span>
+            {s.tab}
+          </button>
+        ))
+      }
+    </div>
+    <div class="show-grid">
+      <div class="show-media"><img id="eqImg" src={first.img} alt="Electric counterbalance forklift" /></div>
+      <div>
+        <div id="eqInfo">
+          <p class="mono show-cat">{first.cat}</p>
+          <h3 class="show-title h3">{first.title}</h3>
+          <p class="show-desc">{first.short}</p>
+          <div class="chip-row">{SHOWCASE[0].uses.map((u) => <span class="chip">{u}</span>)}</div>
+          <div class="show-ctas">
+            <a class="btn btn-primary" href="/contact?type=equipment">Request Product Information</a>
+            <a class="link-arrow" href={`/products/${first.slug}`}>View Equipment <i data-lucide="arrow-up-right" class="lic"></i></a>
+          </div>
+        </div>
+        <div class="show-index">
+          <span id="eqCount">01 / 0{SHOWCASE.length}</span>
+          <span class="bar"><i id="eqBar" style="width:16.6%"></i></span>
+          <span class="mono">Material Handling Range</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

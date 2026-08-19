@@ -1,0 +1,28 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+
+interface Props {
+  idx: string;
+  label: string;
+  h2: string;
+  lead?: string;
+  tag?: string;
+  up?: boolean;
+}
+const { idx, label, h2, lead, tag, up } = Astro.props;
+---
+
+<div class="sec-head">
+  <div>
+    <Eyebrow idx={idx} label={label} />
+    <h2 class:list={["h2", { up }]}>{h2}</h2>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {
+    tag && (
+      <span class="sec-tag">
+        <b>{idx}</b> / {tag}
+      </span>
+    )
+  }
+</div>

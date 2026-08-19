@@ -1,0 +1,35 @@
+---
+import SecHead from "../SecHead.astro";
+
+const steps: { num: string; t: string; d: string }[] = [
+  { num: "01", t: "Tell us what you need", d: "Share equipment, service, spare-part or warehouse requirements." },
+  { num: "02", t: "Requirement Review", d: "MGTC reviews the enquiry and relevant details." },
+  { num: "03", t: "Recommended Solution", d: "Suitable product or service options can be discussed." },
+  { num: "04", t: "Quote & Coordination", d: "Proceed with quotation and next-step coordination." },
+];
+---
+
+<section class="section" style="background:var(--c-surface)">
+  <div class="container">
+    <SecHead
+      idx="09"
+      label="How an enquiry works"
+      h2="From requirement to solution."
+      lead="A clear B2B enquiry path — from first contact to quotation and coordination."
+      tag="PROCESS"
+    />
+    <div class="proc-grid">
+      {
+        steps.map((s) => (
+          <div class="proc-step">
+            <>
+              <span class="p-num">{s.num}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+---
+interface FieldSpec {
+  name: string;
+  label: string;
+  type: "text" | "tel" | "email" | "textarea" | "select" | "file";
+  required?: boolean;
+  placeholder?: string;
+  full?: boolean;
+  options?: string[];
+}
+
+interface Props {
+  kind: "contact" | "parts";
+  presetType?: string;
+}
+
+const { kind, presetType = "general" } = Astro.props;
+
+const TYPES: [string, string][] = [
+  ["general", "General Enquiry"],
+  ["equipment", "Equipment Enquiry"],
+  ["service", "Service Request"],
+  ["parts", "Spare Parts Enquiry"],
+  ["rental", "Equipment Rental"],
+  ["solution", "Warehouse / Facility Solutions"],
+];
+
+const typeChips = kind === "parts" ? TYPES.filter(([id]) => id === "parts") : TYPES;
+
+const fields: FieldSpec[] =
+  kind === "parts"
+    ? [
+        { name: "fullname", label: "Full Name", type: "text", required: true, placeholder: "Your name" },
+        { name: "company", label: "Company Name", type: "text", placeholder: "Company" },
+        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "e.g. 55570617" },
+        { name: "email", label: "Email", type: "email", required: true, placeholder: "name@company.com" },
+        {
+          name: "eqtype",
+          label: "Equipment Type",
+          type: "select",
+          required: true,
+          options: [
+            "Forklift — Electric",
+            "Forklift — Diesel",
+            "Forklift — LPG",
+            "Reach Truck",
+            "Stacker",
+            "Pallet Truck",
+            "Conveyor",
+            "Other",
+          ],
+        },
+        { name: "part", label: "Part / Requirement", type: "text", required: true, placeholder: "Describe the part you need", full: true },
+        {
+          name: "message",
+          label: "Message",
+          type: "textarea",
+          placeholder: "Add any details — model, serial number, quantity…",
+          full: true,
+        },
+        { name: "attach", label: "Attachment", type: "file", full: true },
+      ]
+    : [
+        { name: "fullname", label: "Full Name", type: "text", required: true, placeholder: "Your name" },
+        { name: "company", label: "Company", type: "text", placeholder: "Company" },
+        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "e.g. 55570617" },
+        { name: "email", label: "Email", type: "email", required: true, placeholder: "name@company.com" },
+        { name: "subject", label: "Subject", type: "text", required: true, placeholder: "e.g. Forklift maintenance enquiry", full: true },
+        { name: "message", label: "Message", type: "textarea", required: true, placeholder: "Describe your requirement…", full: true },
+        { name: "attach", label: "Attachment", type: "file", full: true },
+      ];
+---
+
+<form data-form novalidate>
+  <div class="type-chips" role="radiogroup" aria-label="Enquiry type">
+    {
+      typeChips.map(([id, label]) => (
+        <>
+          <input type="radio" name="etype" id={`et-${id}`} value={id} checked={kind === "parts" ? true : presetType === id} />
+          <label for={`et-${id}`}>{label}</label>
+        </>
+      ))
+    }
+  </div>
+  <div class="f-grid">
+    {
+      fields.map((f) => (
+        <div class:list={["field", { full: f.full }]}>
+          <label for={`f-${f.name}`}>
+            {f.label}
+            {f.required && <b> *</b>}
+          </label>
+          {f.type === "textarea" && <textarea name={f.name} id={`f-${f.name}`} required={f.required} placeholder={f.placeholder ?? ""} />}
+          {f.type === "select" && (
+            <select name={f.name} id={`f-${f.name}`} required={f.required}>
+              <option value="">Select…</option>
+              {f.options?.map((o) => (
+                <option>{o}</option>
+              ))}
+            </select>
+          )}
+          {f.type === "file" && (
+            <label class="file-drop" for={`f-${f.name}`}>
+              <i data-lucide="file-up" class="lic" />
+              <span id={`fileLabel-${f.name}`}>Optional — attach a part photo or document</span>
+              <input type="file" name={f.name} id={`f-${f.name}`} style="display:none" />
+            </label>
+          )}
+          {f.type !== "textarea" && f.type !== "select" && f.type !== "file" && (
+            <input
+              type={f.type}
+              name={f.name}
+              id={`f-${f.name}`}
+              required={f.required}
+              placeholder={f.placeholder ?? ""}
+              autocomplete="off"
+            />
+          )}
+          <p class="field-error" role="alert" />
+        </div>
+      ))
+    }
+  </div>
+  <div class="form-foot">
+    <button type="submit" class="btn btn-primary"
+      >{kind === "parts" ? "Submit Parts Enquiry" : "Send Enquiry"} <i data-lucide="send" class="lic"></i></button
+    >
+    <span class="form-hint">Fields marked * are required.</span>
+  </div>
+</form>

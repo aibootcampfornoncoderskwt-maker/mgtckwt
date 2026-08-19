@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { IMG } from "../data/images";
+
+const cats = [
+  { idx: "R-01", t: "Electric Forklifts", d: "Clean, quiet counterbalance trucks for indoor operations." },
+  { idx: "R-02", t: "Stackers", d: "Lifting and stacking support for block areas and mezzanines." },
+  { idx: "R-03", t: "Pallet Trucks", d: "Horizontal transport for docks and dispatch areas." },
+  { idx: "R-04", t: "Material Handling Equipment", d: "Additional handling equipment reviewed per requirement." },
+];
+---
+
+<BaseLayout
+  title="Material Handling Equipment Rental Kuwait | MGTC"
+  description="Electric forklift, stacker and pallet truck rental options in Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><span class="cur">Equipment Rental</span>
+      </nav>
+      <h1 class="h1">Flexible Equipment Rental</h1>
+      <p class="lead">Material handling equipment when your operation needs it — for peak periods, projects and short-term requirements.</p>
+    </div>
+  </section>
+  <section class="rental-band" style="border-block:1px solid var(--c-hair)">
+    <img loading="lazy" src={IMG.rental} alt="Forklifts lined up in a rental depot" />
+    <div class="container">
+      <div class="rental-inner on-dark">
+        <Eyebrow idx="—" label="Rental fleet" />
+        <h2 class="h2 up" style="font-size:clamp(1.9rem,3vw,3rem)">Prepared for dispatch.</h2>
+        <p>Rental terms and availability are confirmed per enquiry — tell us the equipment type and the period your operation requires.</p>
+        <a class="btn btn-white" href="/contact?type=rental">Check Rental Availability <i data-lucide="arrow-right" class="lic"></i></a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:clamp(40px,5vw,70px)">
+        <div>
+          <Eyebrow idx="—" label="Rental categories" />
+          <h2 class="h2">Equipment available to enquire about.</h2>
+          <p class="lead" style="margin-top:18px">Rental options advertised by MGTC across material handling.</p>
+        </div>
+        <span class="sec-tag"><b>—</b> / RENTAL</span>
+      </div>
+      <div class="rent-cats">
+        {
+          cats.map((c) => (
+            <div class="rent-cat">
+              <>
+                <span class="rc-idx">{c.idx}</span>
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+import { IMG } from "../../data/images";
+import { CONTACT } from "../../data/contact";
+---
+
+<section class="section svc-spot on-dark">
+  <span class="v-label">Service / Maintenance — 03</span>
+  <div class="container">
+    <div class="svc-grid">
+      <div>
+        <Eyebrow idx="03" label="Service & Maintenance" />
+        <h2 class="h2 up">Keep your equipment moving.</h2>
+        <p class="svc-intro">
+          MGTC provides forklift servicing, repair and preventive maintenance for electric, diesel and LPG forklifts — so your operation
+          stays productive.
+        </p>
+        <div class="svc-list" id="svcList">
+          <button class="svc-item active" data-svc="0"
+            ><span class="s-idx">01</span><h3>Preventive Maintenance</h3><p>
+              Scheduled servicing intended to reduce unexpected operational interruptions.
+            </p></button
+          >
+          <button class="svc-item" data-svc="1"
+            ><span class="s-idx">02</span><h3>Repair &amp; Troubleshooting</h3><p>
+              Support for faults and equipment issues across electric, diesel and LPG trucks.
+            </p></button
+          >
+          <button class="svc-item" data-svc="2"
+            ><span class="s-idx">03</span><h3>Parts Support</h3><p>Access to relevant forklift parts and service components.</p></button
+          >
+        </div>
+        <div class="svc-ctas">
+          <a class="btn btn-primary" href="/contact?type=service">Request Service <i data-lucide="arrow-right" class="lic"></i></a>
+          <a class="btn btn-light" href={`tel:${CONTACT.tel}`}>Call {CONTACT.phone}</a>
+        </div>
+      </div>
+      <div class="svc-media" id="svcMedia">
+        <img class="on" src={IMG.svcPreventive} alt="Technician performing scheduled forklift maintenance" />
+        <img src={IMG.svcRepair} alt="Technicians troubleshooting a forklift engine" loading="lazy" />
+        <img src={IMG.solParts} alt="Forklift service parts on a workbench" loading="lazy" />
+        <span class="mono">SVC / 03 — Forklift Service Bay</span>
+      </div>
+    </div>
+  </div>
+</section>

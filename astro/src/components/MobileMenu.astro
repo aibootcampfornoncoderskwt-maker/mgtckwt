@@ -1,0 +1,62 @@
+---
+import { CONTACT, WA_LINK } from "../data/contact";
+---
+
+<div class="m-menu" id="mobileMenu" aria-hidden="true">
+  <div class="m-menu-head">
+    <span class="logo-chip"><img class="brand-logo" src="/mgtc-logo.png" alt="MGTC" width="434" height="150" /></span>
+    <button class="m-close" id="mClose" aria-label="Close menu"
+      ><i data-lucide="x" class="lic" style="width:24px;height:24px;color:#fff"></i></button
+    >
+  </div>
+  <nav class="m-menu-nav" aria-label="Mobile">
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Products <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel">
+        <a href="/products">All Products</a><a href="/products/diesel-forklifts">Diesel Forklifts</a><a
+          href="/products/electric-counterbalance-trucks">Electric Counterbalance Trucks</a
+        ><a href="/products/electric-reach-trucks">Electric Reach Trucks</a><a href="/products/electric-stackers">Electric Stackers</a><a
+          href="/products/electric-pedestrian-pallet-trucks">Pallet Trucks</a
+        ><a href="/products/electric-platform-scissor-lifts">Scissor Lifts</a>
+      </div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Services <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel">
+        <a href="/services">All Services</a><a href="/services/forklift-service">Forklift Service &amp; Repair</a><a
+          href="/services/preventive-maintenance">Preventive Maintenance</a
+        ><a href="/services/conveyor-installation">Conveyor Installation</a><a href="/services/dock-door-service">Dock &amp; Door Service</a
+        >
+      </div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Spare Parts <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel">
+        <a href="/spare-parts">All Spare Parts</a><a href="/spare-parts?s=batteries">Forklift Batteries</a><a href="/spare-parts?s=chargers"
+          >Chargers</a
+        ><a href="/spare-parts?s=tyres">Industrial Tyres</a>
+      </div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Solutions <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel">
+        <a href="/solutions">Warehouse Conveyors</a><a href="/solutions">WMS / WCS</a><a href="/solutions">CCTV &amp; Security</a><a
+          href="/solutions">Building Management Systems</a
+        ><a href="/solutions">PVC Curtains</a>
+      </div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Rental <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel"><a href="/equipment-rental">Equipment Rental</a></div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Company <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel"><a href="/about">About MGTC</a><a href="/contact">Contact</a></div>
+    </div>
+  </nav>
+  <div class="m-menu-actions">
+    <a class="m-act-call" href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic" style="width:16px;height:16px"></i>Call MGTC</a>
+    <a class="m-act-wa" href={WA_LINK}><i data-lucide="message-circle" class="lic" style="width:16px;height:16px"></i>WhatsApp</a>
+    <a class="m-act-quote" href="/contact?type=equipment">Request a Quote</a>
+  </div>
+</div>

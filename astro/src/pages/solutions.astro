@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SOLUTION_ITEMS } from "../data/solutions";
+---
+
+<BaseLayout
+  title="Warehouse & Facility Solutions Kuwait | MGTC"
+  description="Warehouse conveyors, WMS/WCS, CCTV & security, building management systems and PVC curtains in Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Solutions</span></nav>
+      <h1 class="h1">Warehouse &amp; Facility Solutions</h1>
+      <p class="lead">From conveyors and inventory control to security and building management — the systems layer of your facility.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-t">
+      {
+        SOLUTION_ITEMS.map((s) => (
+          <div class="solb">
+            {s.img ? (
+              <div class="solb-media">
+                <img loading="lazy" src={s.img} alt={s.t} />
+              </div>
+            ) : (
+              <div class="solb-media blueprint">
+                <svg viewBox="0 0 400 250" style="width:78%;height:auto" fill="none" aria-hidden="true">
+                  <rect x="20" y="20" width="360" height="210" stroke="#3D6E9E" stroke-width="1.2" />
+                  <path d="M60 60v130M110 60v130M160 60v130" stroke="#2C567E" stroke-width="1" />
+                  <path d="M200 200h150v-90" stroke="#2187C7" stroke-width="1.2" stroke-dasharray="6 6" />
+                  <circle cx="60" cy="60" r="5" stroke="#F28C28" />
+                  <circle cx="200" cy="200" r="5" stroke="#F28C28" />
+                  <circle cx="350" cy="110" r="5" stroke="#F28C28" />
+                  <text x="74" y="64" fill="#7EA9CE" style="font:9px monospace;letter-spacing:.14em">
+                    STORAGE
+                  </text>
+                  <text x="214" y="204" fill="#7EA9CE" style="font:9px monospace;letter-spacing:.14em">
+                    FLOW
+                  </text>
+                  <text x="296" y="98" fill="#7EA9CE" style="font:9px monospace;letter-spacing:.14em">
+                    CONTROL
+                  </text>
+                </svg>
+              </div>
+            )}
+            <div>
+              <span class="mono" style="color:var(--c-orange)">
+                {s.n} / Solution
+              </span>
+              <h3 class="h3">{s.t}</h3>
+              <p>{s.d}</p>
+              <ul>
+                {s.pts.map((pt) => (
+                  <li>
+                    <i data-lucide="check" class="lic" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <a class="btn btn-outline btn-sm" href="/contact?type=solution">
+                Discuss This Solution
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import { CONTACT } from "../data/contact";
+---
+
+<footer class="site-footer">
+  <div class="ruler"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-chip"
+          ><img
+            class="brand-logo"
+            src="/mgtc-logo.png"
+            alt="MGTC — Modern Global Technologies Company"
+            loading="lazy"
+            width="434"
+            height="150"
+          /></span
+        >
+        <p>Material handling equipment, forklift service, spare parts and warehouse systems for operations across Kuwait.</p>
+        <div class="footer-contact">
+          <span><i data-lucide="map-pin" class="lic"></i>{CONTACT.loc}</span>
+          <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
+          <a href={`mailto:${CONTACT.email}`}><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="/products/diesel-forklifts">Diesel Forklifts</a>
+        <a href="/products/electric-reach-trucks">Electric Reach Trucks</a>
+        <a href="/products/electric-stackers">Electric Stackers</a>
+        <a href="/products/electric-pedestrian-pallet-trucks">Pallet Trucks</a>
+        <a href="/products/electric-high-lift-order-pickers">Order Pickers</a>
+        <a href="/products/electric-platform-scissor-lifts">Scissor Lifts</a>
+        <a href="/products">All Products →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="/services/forklift-service">Forklift Service</a>
+        <a href="/services/preventive-maintenance">Preventive Maintenance</a>
+        <a href="/services/equipment-repair">Equipment Repair</a>
+        <a href="/services/conveyor-installation">Conveyor Installation</a>
+        <a href="/services/dock-door-service">Dock &amp; Door Service</a>
+        <a href="/services/cctv-security">CCTV &amp; Security</a>
+        <a href="/services">All Services →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <a href="/solutions">Warehouse Conveyors</a>
+        <a href="/solutions">WMS / WCS</a>
+        <a href="/solutions">CCTV &amp; Security</a>
+        <a href="/solutions">Building Management</a>
+        <a href="/solutions">PVC Curtains</a>
+        <a href="/solutions">Dock &amp; Door Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About MGTC</a>
+        <a href="/equipment-rental">Equipment Rental</a>
+        <a href="/spare-parts">Spare Parts</a>
+        <a href="/contact">Contact</a>
+        <a href="/contact?type=equipment">Request a Quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Modern Global Technologies Company — MGTC. All rights reserved.</span>
+      <span class="mono">Fahaheel · Kuwait · 29.09°N 48.13°E</span>
+    </div>
+  </div>
+</footer>

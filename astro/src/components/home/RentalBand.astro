@@ -1,0 +1,24 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+import { IMG } from "../../data/images";
+---
+
+<section class="rental-band">
+  <img loading="lazy" src={IMG.rental} alt="Row of forklifts ready for dispatch in a rental depot" />
+  <div class="container">
+    <div class="rental-inner on-dark">
+      <Eyebrow idx="07" label="Flexible equipment access" />
+      <h2 class="h2 up" data-reveal>Equipment when your operation needs it.</h2>
+      <p>
+        MGTC advertises rental options including electric forklifts, stackers, pallet trucks and other material-handling equipment — for
+        peak periods, projects and short-term requirements.
+      </p>
+      <div class="chip-row" style="margin-bottom:30px">
+        <span class="chip" style="background:transparent;border-color:rgba(255,255,255,.3);color:#C7D3DD">Electric Forklifts</span>
+        <span class="chip" style="background:transparent;border-color:rgba(255,255,255,.3);color:#C7D3DD">Stackers</span>
+        <span class="chip" style="background:transparent;border-color:rgba(255,255,255,.3);color:#C7D3DD">Pallet Trucks</span>
+      </div>
+      <a class="btn btn-white" href="/contact?type=rental">Request Rental Availability <i data-lucide="arrow-right" class="lic"></i></a>
+    </div>
+  </div>
+</section>

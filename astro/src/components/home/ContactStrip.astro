@@ -1,0 +1,39 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+import { CONTACT, WA_LINK } from "../../data/contact";
+---
+
+<section class="section">
+  <div class="container">
+    <div class="contact-strip">
+      <div>
+        <Eyebrow idx="—" label="Location & Contact" />
+        <h2 class="h3" style="margin-bottom:22px">MGTC — Modern Global Technologies Company</h2>
+        <div class="cs-rows">
+          <div class="cs-row">
+            <i data-lucide="map-pin" class="lic"></i><div><span class="k">Location</span><span class="v">{CONTACT.loc}</span></div>
+          </div>
+          <div class="cs-row">
+            <i data-lucide="phone" class="lic"></i><div>
+              <span class="k">Phone / WhatsApp</span><a class="v" href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+            </div>
+          </div>
+          <div class="cs-row">
+            <i data-lucide="mail" class="lic"></i><div>
+              <span class="k">Email</span><a class="v" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="align-self:center">
+        <p class="lead" style="margin-bottom:26px">
+          Procurement, operations or maintenance — reach the team through the channel that suits you.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/contact">Send Enquiry <i data-lucide="arrow-right" class="lic"></i></a>
+          <a class="btn btn-outline" href={WA_LINK} target="_blank" rel="noopener">WhatsApp MGTC</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

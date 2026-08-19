@@ -1,0 +1,110 @@
+---
+import SecHead from "../SecHead.astro";
+
+const items: { node: string; num: string; title: string; desc: string }[] = [
+  {
+    node: "conveyor",
+    num: "W-01",
+    title: "Conveyor Systems",
+    desc: "Supply and installation of warehouse conveyor systems supporting movement between receiving, storage and dispatch.",
+  },
+  {
+    node: "inventory",
+    num: "W-02",
+    title: "Warehouse Inventory Solutions",
+    desc: "Warehouse inventory-control solutions including WMS and WCS layers connecting stock, equipment and movement.",
+  },
+  {
+    node: "security",
+    num: "W-03",
+    title: "CCTV & Security",
+    desc: "Surveillance and security-system solutions designed around your facility's coverage requirements.",
+  },
+  {
+    node: "control",
+    num: "W-04",
+    title: "Building Management Systems",
+    desc: "Smart building monitoring and management solutions supporting facility operations.",
+  },
+  {
+    node: "storage",
+    num: "W-05",
+    title: "PVC Curtains",
+    desc: "PVC strip curtains for cold rooms and industrial facilities — temperature separation and traffic zoning.",
+  },
+];
+---
+
+<section class="section whs-sec">
+  <div class="container">
+    <SecHead
+      idx="05"
+      label="Warehouse solutions"
+      h2="From movement to warehouse control."
+      lead="Conveyors, inventory control, security and facility systems — the layers that connect a modern warehouse."
+      tag="SYSTEMS"
+    />
+    <div class="whs-grid">
+      <div class="whs-sticky">
+        <svg class="whs-svg" viewBox="0 0 640 470" fill="none" aria-hidden="true">
+          <rect x="26" y="26" width="588" height="418" stroke="#B9C7D2" stroke-width="1.5"></rect>
+          <path d="M26 120h-14M26 200h-14M26 280h-14" stroke="#B9C7D2" stroke-width="1.5"></path>
+          <g stroke="#DCE3E8" stroke-width="1"
+            ><path d="M150 90v170M210 90v170M270 90v170M330 90v170"></path><path d="M150 90h180M150 147h180M150 204h180M150 260h180"
+            ></path></g
+          >
+          <path id="convPath" d="M60 400 H330 V330 H580" stroke="#1665A8" stroke-width="1.5" stroke-dasharray="7 7"></path>
+          <g class="node" id="node-receiving"
+            ><circle cx="60" cy="120" r="8"></circle><circle class="node-core" cx="60" cy="120" r="3.5"></circle><text x="76" y="124"
+              >RECEIVING</text
+            ></g
+          >
+          <g class="node" id="node-storage"
+            ><circle cx="240" cy="147" r="8"></circle><circle class="node-core" cx="240" cy="147" r="3.5"></circle><text x="256" y="151"
+              >STORAGE</text
+            ></g
+          >
+          <g class="node" id="node-handling"
+            ><circle cx="240" cy="300" r="8"></circle><circle class="node-core" cx="240" cy="300" r="3.5"></circle><text x="256" y="304"
+              >MATERIAL HANDLING</text
+            ></g
+          >
+          <g class="node" id="node-conveyor"
+            ><circle cx="330" cy="365" r="8"></circle><circle class="node-core" cx="330" cy="365" r="3.5"></circle><text x="346" y="369"
+              >CONVEYOR</text
+            ></g
+          >
+          <g class="node" id="node-inventory"
+            ><circle cx="480" cy="147" r="8"></circle><circle class="node-core" cx="480" cy="147" r="3.5"></circle><text x="496" y="151"
+              >INVENTORY</text
+            ></g
+          >
+          <g class="node" id="node-security"
+            ><circle cx="560" cy="60" r="8"></circle><circle class="node-core" cx="560" cy="60" r="3.5"></circle><text x="470" y="48"
+              >SECURITY</text
+            ></g
+          >
+          <g class="node" id="node-control"
+            ><circle cx="560" cy="400" r="8"></circle><circle class="node-core" cx="560" cy="400" r="3.5"></circle><text x="440" y="424"
+              >FACILITY CONTROL</text
+            ></g
+          >
+        </svg>
+      </div>
+      <div class="whs-items">
+        {
+          items.map((it) => (
+            <div class="whs-item" data-node={it.node}>
+              <span class="w-num">{it.num}</span>
+              <h3>{it.title}</h3>
+              <p>{it.desc}</p>
+              <a class="link-arrow" href="/solutions">
+                View Solution <i data-lucide="arrow-up-right" class="lic" />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

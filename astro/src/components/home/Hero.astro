@@ -1,0 +1,47 @@
+---
+import { IMG } from "../../data/images";
+import { CONTACT } from "../../data/contact";
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker" data-hero="eb">
+        <span class="kick-line"></span>
+        <p class="eyebrow" style="margin-bottom:0">
+          <span class="eb-idx">KW</span><span class="eb-sep">•</span><span>Industrial Solutions — Kuwait</span>
+        </p>
+      </div>
+      <h1 class="hero-title">
+        <span class="line">Powering Smarter</span><span class="line">Warehouses &amp;</span><span class="line accent"
+          >Industrial Operations.</span>
+      </h1>
+      <p class="hero-sub" data-hero="sub">
+        Material handling equipment, forklift maintenance, spare parts, warehouse systems and industrial solutions from one dependable
+        partner.
+      </p>
+      <div class="hero-ctas" data-hero="ctas">
+        <a class="btn btn-primary" href="/contact?type=equipment">Request a Quote <i data-lucide="arrow-right" class="lic"></i></a>
+        <a class="btn btn-outline" href="/solutions">Explore Solutions</a>
+        <a class="hero-call" href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>Call {CONTACT.phone}</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-media-clip" data-hero="clip">
+        <img src={IMG.hero} alt="Forklift operating inside a large warehouse aisle with tall pallet racking" fetchpriority="high" />
+      </div>
+      <span class="hero-media-tag mono">29.09° N — 48.13° E · Fahaheel, Kuwait</span>
+      <span class="v-label">Kuwait • Industrial Solutions</span>
+    </div>
+  </div>
+  <div class="trust-wrap">
+    <div class="container">
+      <div class="trust-strip" data-hero="trust">
+        <div class="trust-item"><span class="t-label mono">Equipment</span><span class="t-val">Material Handling</span></div>
+        <div class="trust-item"><span class="t-label mono">Service</span><span class="t-val">Maintenance &amp; Repair</span></div>
+        <div class="trust-item"><span class="t-label mono">Parts</span><span class="t-val">Industrial Spare Parts</span></div>
+        <div class="trust-item"><span class="t-label mono">Systems</span><span class="t-val">Warehouse &amp; Facility Solutions</span></div>
+      </div>
+    </div>
+  </div>
+</section>

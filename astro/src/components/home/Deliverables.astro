@@ -1,0 +1,53 @@
+---
+import SecHead from "../SecHead.astro";
+import { IMG } from "../../data/images";
+---
+
+<section class="section">
+  <div class="container">
+    <SecHead
+      idx="01"
+      label="What we deliver"
+      h2="One partner. Multiple industrial capabilities."
+      lead="Equipment, maintenance, parts and supporting industrial systems — supplied and coordinated through a single supplier relationship."
+      tag="DELIVER"
+    />
+    <div class="sec-rule" aria-hidden="true"></div>
+    <div class="sol-grid">
+      <a class="sol-card" href="/products">
+        <div class="sol-media">
+          <img loading="lazy" src={IMG.solMaterial} alt="Reach truck retrieving a pallet from warehouse racking" />
+        </div>
+        <div class="sol-body">
+          <span class="sol-num">01</span><h3 class="h3">Material Handling Equipment</h3><p>
+            Forklifts, reach trucks, stackers, pallet trucks and order picking equipment for every stage of material flow.
+          </p><span class="link-arrow">Explore Equipment <i data-lucide="arrow-right" class="lic"></i></span>
+        </div>
+      </a>
+      <a class="sol-card" href="/services">
+        <div class="sol-media"><img loading="lazy" src={IMG.solService} alt="Technician servicing a forklift in a workshop" /></div>
+        <div class="sol-body">
+          <span class="sol-num">02</span><h3 class="h3">Service &amp; Maintenance</h3><p>
+            Forklift servicing, preventive maintenance and repair support across electric, diesel and LPG trucks.
+          </p><span class="link-arrow">View Services <i data-lucide="arrow-right" class="lic"></i></span>
+        </div>
+      </a>
+      <a class="sol-card" href="/spare-parts">
+        <div class="sol-media"><img loading="lazy" src={IMG.solParts} alt="Forklift spare parts on a workshop bench" /></div>
+        <div class="sol-body">
+          <span class="sol-num">03</span><h3 class="h3">Spare Parts &amp; Components</h3><p>
+            Forklift spare parts, batteries, chargers and industrial tyres to keep equipment in service.
+          </p><span class="link-arrow">Find Parts <i data-lucide="arrow-right" class="lic"></i></span>
+        </div>
+      </a>
+      <a class="sol-card" href="/solutions">
+        <div class="sol-media"><img loading="lazy" src={IMG.solFacility} alt="Warehouse conveyor line between pallet racking" /></div>
+        <div class="sol-body">
+          <span class="sol-num">04</span><h3 class="h3">Warehouse &amp; Facility Solutions</h3><p>
+            Conveyors, inventory systems, CCTV, BMS and industrial curtains for complete facility support.
+          </p><span class="link-arrow">View Solutions <i data-lucide="arrow-right" class="lic"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

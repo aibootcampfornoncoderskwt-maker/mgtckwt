@@ -1,0 +1,30 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+import { FAQS } from "../../data/faqs";
+---
+
+<section class="section">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <Eyebrow idx="10" label="Practical answers" />
+        <h2 class="h2">Common enquiries.</h2>
+        <p class="lead" style="margin-top:18px">Short answers to the questions procurement and operations teams ask most.</p>
+      </div>
+      <div>
+        {
+          FAQS.map((f) => (
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                {f.q} <i data-lucide="chevron-down" class="lic" />
+              </button>
+              <div class="faq-a">
+                <p>{f.a}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

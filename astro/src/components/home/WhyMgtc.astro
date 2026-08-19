@@ -1,0 +1,41 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+
+const rows: { idx: string; t: string; d: string }[] = [
+  { idx: "A.", t: "Integrated Capability", d: "Equipment, maintenance, parts and industrial systems through one supplier relationship." },
+  { idx: "B.", t: "Practical Industrial Support", d: "Solutions focused on real warehouse and facility requirements." },
+  { idx: "C.", t: "Product & Service Coverage", d: "Material handling equipment complemented by parts and maintenance support." },
+  { idx: "D.", t: "Business-Focused Solutions", d: "Solutions tailored to operational and commercial requirements." },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <Eyebrow idx="08" label="Why MGTC" />
+        <h2 class="h2">A practical industrial partner.</h2>
+        <p class="lead" style="margin-top:18px">
+          No inflated promises — just equipment, parts, maintenance and systems coordinated through one supplier relationship.
+        </p>
+      </div>
+      <div class="why-rows">
+        {
+          rows.map((r) => (
+            <div class="why-row">
+              <>
+                <span class="w-idx">{r.idx}</span>
+                <div>
+                  <>
+                    <h3>{r.t}</h3>
+                    <p>{r.d}</p>
+                  </>
+                </div>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

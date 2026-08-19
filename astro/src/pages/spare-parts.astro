@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import EnquiryForm from "../components/forms/EnquiryForm.astro";
+import { IMG } from "../data/images";
+
+const blocks = [
+  {
+    id: "forklift-parts",
+    img: IMG.solParts,
+    alt: "Forklift spare parts on a workbench",
+    title: "Forklift Spare Parts",
+    desc: "Service and repair components for material handling equipment. Submit your equipment type and part requirement and our team will review the enquiry.",
+  },
+  {
+    id: "batteries",
+    img: IMG.partsBattery,
+    alt: "Forklift traction battery on a hoist",
+    title: "Forklift Batteries",
+    desc: "Traction battery supply and support for electric forklifts and warehouse equipment. Share your truck details to check suitability.",
+  },
+  {
+    id: "chargers",
+    img: IMG.partsCharger,
+    alt: "Battery charger units in a charging bay",
+    title: "Forklift Chargers",
+    desc: "Battery charging equipment for electric material handling fleets, supporting charging bays and daily operation.",
+  },
+  {
+    id: "tyres",
+    img: IMG.partsTyre,
+    alt: "Industrial forklift tyres",
+    title: "Industrial Tyres",
+    desc: "Industrial tyres for forklifts and material handling equipment, reviewed against your operating surface and equipment type.",
+  },
+  {
+    id: "components",
+    img: IMG.partsComponents,
+    alt: "Maintenance components on shelving",
+    title: "Electrical & Maintenance Components",
+    desc: "Filters, hoses, fittings and electrical components supporting planned maintenance and repair across equipment fleets.",
+  },
+];
+---
+
+<BaseLayout
+  title="Forklift Spare Parts, Batteries & Tyres Kuwait | MGTC"
+  description="Forklift spare parts, batteries, chargers, industrial tyres and maintenance components in Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Spare Parts</span></nav>
+      <h1 class="h1">Industrial Parts &amp; Equipment Support</h1>
+      <p class="lead">
+        Forklift spare parts, batteries, chargers, industrial tyres and maintenance components — reviewed against your equipment details.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-t">
+      {
+        blocks.map((b) => (
+          <div class="part-block" id={`sp-${b.id}`}>
+            <div class="pb-media">
+              <img loading="lazy" src={b.img} alt={b.alt} />
+            </div>
+            <div>
+              <Eyebrow idx="—" label="Parts category" />
+              <h2>{b.title}</h2>
+              <p>{b.desc}</p>
+              <a class="link-arrow" href="/contact?type=parts">
+                Request a Part <i data-lucide="arrow-right" class="lic" />
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section class="section" style="background:var(--c-surface)" id="sp-enquiry">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <Eyebrow idx="—" label="Parts enquiry" />
+          <h2 class="h3">Send your part requirement.</h2>
+          <p class="lead" style="margin-top:16px">
+            Have a part photo or equipment details? Include what you can — our team will review your enquiry.
+          </p>
+        </div>
+        <div class="form-card"><EnquiryForm kind="parts" /></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+
+  <script>
+    import "../scripts/anchor-scroll";
+  </script>
+</BaseLayout>

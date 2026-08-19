@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { PRODUCTS } from "../../data/products";
+import { FILTERS } from "../../data/showcase";
+---
+
+<BaseLayout
+  title="Material Handling Equipment in Kuwait | MGTC"
+  description="Diesel, LPG and electric forklifts, reach trucks, stackers, pallet trucks, order pickers and scissor lifts in Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Products</span></nav>
+      <h1 class="h1">Material Handling Equipment</h1>
+      <p class="lead">
+        Forklifts, reach trucks, stackers, pallet trucks, order pickers and access equipment — supplied with service and parts support. All
+        equipment is quoted per requirement.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Filter equipment">
+        {
+          FILTERS.map((f) => (
+            <button class:list={["eq-tab", { active: f.id === "all" }]} data-filter={f.id}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      <span class="filter-count" id="filterCount">Showing {PRODUCTS.length} of {PRODUCTS.length} equipment types</span>
+      <div class="p-grid" id="pGrid">
+        {PRODUCTS.map((p) => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+
+  <script>
+    import "../../scripts/filters";
+  </script>
+</BaseLayout>

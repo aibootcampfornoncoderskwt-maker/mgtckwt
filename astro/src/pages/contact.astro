@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EnquiryForm from "../components/forms/EnquiryForm.astro";
+import { CONTACT, WA_LINK } from "../data/contact";
+---
+
+<BaseLayout
+  title="Contact MGTC | Request a Quote — Kuwait"
+  description="Contact MGTC in Fahaheel, Kuwait. Phone / WhatsApp 55570617 · info@mgtckw.com."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Contact</span></nav>
+      <h1 class="h1">Let’s discuss your requirement.</h1>
+      <p class="lead">Modern Global Technologies Company — Fahaheel, Kuwait. Send an enquiry and the team will review your requirement.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="cs-rows">
+            <div class="cs-row">
+              <i data-lucide="map-pin" class="lic"></i><div>
+                <span class="k">Company</span><span class="v">Modern Global Technologies Company</span><span
+                  class="k"
+                  style="margin-top:6px">Location</span
+                ><span class="v">{CONTACT.loc}</span>
+              </div>
+            </div>
+            <div class="cs-row">
+              <i data-lucide="phone" class="lic"></i><div>
+                <span class="k">Phone / WhatsApp</span><a class="v" href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+              </div>
+            </div>
+            <div class="cs-row">
+              <i data-lucide="mail" class="lic"></i><div>
+                <span class="k">Email</span><a class="v" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </div>
+            </div>
+          </div>
+          <div class="cta-actions" style="margin-top:28px">
+            <a class="btn btn-outline" href={WA_LINK} target="_blank" rel="noopener">WhatsApp MGTC</a>
+            <a class="btn btn-outline" href={`tel:${CONTACT.tel}`}>Call MGTC</a>
+          </div>
+        </div>
+        <div class="form-card"><EnquiryForm kind="contact" /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

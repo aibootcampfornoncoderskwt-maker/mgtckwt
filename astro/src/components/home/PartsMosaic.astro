@@ -1,0 +1,49 @@
+---
+import SecHead from "../SecHead.astro";
+import { IMG } from "../../data/images";
+---
+
+<section class="section">
+  <div class="container">
+    <SecHead
+      idx="04"
+      label="Parts & Components"
+      h2="The parts your operation depends on."
+      lead="Forklift spare parts, batteries, chargers, industrial tyres and material handling components — reviewed against your equipment details."
+      tag="SUPPORT"
+    />
+    <div class="sec-rule" aria-hidden="true"></div>
+    <div class="parts-grid">
+      <a class="pt-tile pt-a" href="/spare-parts?s=batteries"
+        ><img loading="lazy" src={IMG.partsBattery} alt="Forklift traction battery lifted by hoist" /><figcaption>
+          <span class="pt-idx">P-01</span><h3>Forklift Batteries</h3><span>Traction battery supply and support</span>
+        </figcaption></a
+      >
+      <a class="pt-tile pt-b" href="/spare-parts?s=tyres"
+        ><img loading="lazy" src={IMG.partsTyre} alt="Industrial forklift tyres stacked in a parts store" /><figcaption>
+          <span class="pt-idx">P-02</span><h3>Industrial Tyres</h3><span>Tyres for forklifts and handling equipment</span>
+        </figcaption></a
+      >
+      <a class="pt-tile pt-c" href="/spare-parts?s=chargers"
+        ><img loading="lazy" src={IMG.partsCharger} alt="Forklift battery charger units in a charging bay" /><figcaption>
+          <span class="pt-idx">P-03</span><h3>Chargers</h3><span>Battery charging equipment</span>
+        </figcaption></a
+      >
+      <a class="pt-tile pt-d" href="/spare-parts?s=forklift-parts"
+        ><img loading="lazy" src={IMG.solParts} alt="Forklift spare parts on a workbench" /><figcaption>
+          <span class="pt-idx">P-04</span><h3>Forklift Spare Parts</h3><span>Service and repair components</span>
+        </figcaption></a
+      >
+      <a class="pt-tile pt-e" href="/spare-parts?s=components"
+        ><img loading="lazy" src={IMG.partsComponents} alt="Maintenance components on parts shelving" /><figcaption>
+          <span class="pt-idx">P-05</span><h3>Maintenance Components</h3><span>Filters, hoses and fittings</span>
+        </figcaption></a
+      >
+    </div>
+    <div class="parts-cta-row">
+      <a class="btn btn-primary" href="/contact?type=parts">Request a Part <i data-lucide="arrow-right" class="lic"></i></a>
+      <a class="btn btn-outline" href="/contact?type=parts">Send Part Details</a>
+      <p class="parts-note">Have a part photo or equipment details? Send your requirement and our team can review your enquiry.</p>
+    </div>
+  </div>
+</section>

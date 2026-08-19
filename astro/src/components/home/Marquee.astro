@@ -1,0 +1,43 @@
+---
+const items = [
+  "Material Handling",
+  "Forklift Service",
+  "Spare Parts",
+  "Batteries & Chargers",
+  "Industrial Tyres",
+  "Conveyors",
+  "Warehouse Systems",
+  "Equipment Rental",
+  "BMS",
+  "CCTV",
+];
+---
+
+<div class="marquee" aria-label="MGTC capabilities">
+  <div class="marquee-track">
+    <div class="mq-set">
+      {
+        items.map((m) => (
+          <>
+            <>
+              <span class="mq-item">{m}</span>
+              <span class="mq-dot" />
+            </>
+          </>
+        ))
+      }
+    </div>
+    <div class="mq-set" aria-hidden="true">
+      {
+        items.map((m) => (
+          <>
+            <>
+              <span class="mq-item">{m}</span>
+              <span class="mq-dot" />
+            </>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { PRODUCTS } from "../../data/products";
+import { CONTACT, WA_LINK } from "../../data/contact";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const related = p.related.map((s: string) => PRODUCTS.find((x) => x.slug === s)).filter(Boolean);
+---
+
+<BaseLayout title={`${p.title} | MGTC Kuwait`} description={p.short} image={p.img}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><a href="/products">Products</a><span class="sep">/</span><span class="cur"
+          >{p.title}</span>
+      </nav>
+    </div>
+  </section>
+  <section class="section" style="padding-top:clamp(32px,4vw,64px)">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-media" data-clip><img src={p.img} alt={p.title} /></div>
+        <div class="detail-info">
+          <p class="mono cat">{p.cat}</p>
+          <h1>{p.title}</h1>
+          <p class="ov">{p.overview}</p>
+          <p class="mono" style="margin-bottom:10px">Suitable applications</p>
+          <ul class="app-list">
+            {
+              p.apps.map((a: string) => (
+                <li>
+                  <i data-lucide="check" class="lic" />
+                  {a}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="spec-note">
+            <b>Technical specifications</b> — verified specification sheets are provided on request. Share your requirement and our team will
+            review suitable options.
+          </div>
+          <div class="detail-ctas">
+            <a class="btn btn-primary" href="/contact?type=equipment"
+              >Request Product Information <i data-lucide="arrow-right" class="lic"></i></a
+            >
+            <a class="btn btn-outline" href="/products">View Equipment</a>
+          </div>
+          <div class="mini-contact">
+            <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
+            <a href={WA_LINK} target="_blank" rel="noopener"><i data-lucide="message-circle" class="lic"></i>WhatsApp</a>
+            <a href={`mailto:${CONTACT.email}`}><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="related-sec section">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:36px">
+        <div>
+          <Eyebrow idx="—" label="Continue exploring" />
+          <h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2.2rem)">Related equipment</h2>
+        </div>
+      </div>
+      <div class="p-grid">
+        {related.map((r: any) => <ProductCard p={r} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

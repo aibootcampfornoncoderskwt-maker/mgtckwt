@@ -1,0 +1,18 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+import { CONTACT, WA_LINK } from "../data/contact";
+---
+
+<section class="cta-band section on-dark">
+  <div class="container">
+    <Eyebrow idx="MGTC" label="Start your enquiry" />
+    <h2 class="h2 up" data-reveal>Tell us what your operation needs.</h2>
+    <p class="lead" data-reveal>Equipment, maintenance, spare parts or warehouse solutions — start your enquiry with MGTC.</p>
+    <div class="cta-actions" data-reveal>
+      <a class="btn btn-primary" href="/contact?type=equipment">Request a Quote <i data-lucide="arrow-right" class="lic"></i></a>
+      <a class="btn btn-light" href={WA_LINK} target="_blank" rel="noopener">WhatsApp MGTC</a>
+      <a class="cta-phone" href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
+    </div>
+  </div>
+  <span class="cta-coords">MGTC · FAHAHEEL · KW</span>
+</section>

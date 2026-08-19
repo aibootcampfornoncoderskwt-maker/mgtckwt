@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { IMG } from "../data/images";
+
+const capabilities = [
+  "Material handling equipment",
+  "Forklift service & maintenance",
+  "Forklift spare parts",
+  "Forklift batteries & chargers",
+  "Industrial tyres",
+  "Equipment rental",
+  "Warehouse conveyors",
+  "Warehouse inventory solutions (WMS / WCS)",
+  "CCTV & security systems",
+  "Building management systems",
+  "Industrial dock & door servicing",
+  "PVC curtains for industrial / cold-room facilities",
+];
+---
+
+<BaseLayout
+  title="About MGTC | Industrial Solutions Company, Kuwait"
+  description="MGTC — industrial and commercial solutions provider in Fahaheel, Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">About</span></nav>
+      <h1 class="h1">Industrial support built around operational needs.</h1>
+      <p class="lead">
+        MGTC — Modern Global Technologies Company is an industrial and commercial solutions provider based in Fahaheel, Kuwait.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <Eyebrow idx="01" label="Who we are" />
+          <h2 class="h3">One supplier relationship for equipment, parts and systems.</h2>
+          <p style="color:var(--c-steel);margin-top:16px">
+            The company supplies material handling equipment, spare parts and maintenance services, alongside warehouse and facility systems
+            for operations across Kuwait — covering warehouses, logistics operations, facilities, factories and commercial organisations.
+          </p>
+          <div style="margin-top:30px" class="detail-media" data-clip>
+            <img loading="lazy" src={IMG.hero} alt="Warehouse operation supported by MGTC equipment" />
+          </div>
+        </div>
+        <div>
+          <Eyebrow idx="02" label="What we deliver" />
+          <ul class="cap-list">
+            {
+              capabilities.map((c) => (
+                <li>
+                  <i data-lucide="check" class="lic" />
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+          <div style="margin-top:36px">
+            <Eyebrow idx="03" label="How we work" />
+            <p style="color:var(--c-steel)">
+              Every enquiry follows a practical path: share the requirement, MGTC reviews the details, suitable options are discussed, and
+              quotation and coordination follow.
+            </p>
+            <a class="btn btn-primary" style="margin-top:24px" href="/contact">Contact MGTC <i data-lucide="arrow-right" class="lic"></i></a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

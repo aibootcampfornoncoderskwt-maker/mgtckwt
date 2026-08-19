@@ -1,0 +1,25 @@
+---
+// Keep this markup identical to src/scripts/product-card-html.ts, which
+// re-renders the same card client-side when the product filter changes.
+import type { Product } from "../data/products";
+
+interface Props {
+  p: Product;
+}
+const { p } = Astro.props;
+---
+
+<article class="p-card">
+  <a class="p-card-media" href={`/products/${p.slug}`} aria-label={p.title}>
+    <img loading="lazy" src={p.img} alt={p.title} />
+    <span class="p-card-cat mono">{p.cat}</span>
+  </a>
+  <div class="p-card-body">
+    <h3><a href={`/products/${p.slug}`}>{p.title}</a></h3>
+    <p>{p.short}</p>
+    <div class="p-card-actions">
+      <a class="link-arrow" href={`/products/${p.slug}`}>View Details <i data-lucide="arrow-up-right" class="lic"></i></a>
+      <a class="link-quiet" href="/contact?type=equipment">Request Quote</a>
+    </div>
+  </div>
+</article>
