@@ -2,8 +2,15 @@
 import SecHead from "../SecHead.astro";
 import { SHOWCASE } from "../../data/showcase";
 import { getProduct } from "../../data/products";
+import { toOptimizedBase } from "../../data/images";
 
 const first = getProduct(SHOWCASE[0].slug)!;
+// Deliberately a plain <img>, not <OptimizedImage>/<picture>: showcase.ts
+// swaps this element's .src directly on every tab click, which would
+// fight a <picture>'s own source-selection algorithm. WebP is
+// universally supported, so this one dynamic image skips AVIF/PNG
+// negotiation — see src/scripts/showcase.ts.
+const firstSrc = `${toOptimizedBase(first.img)}-960.webp`;
 ---
 
 <section class="section showcase">
@@ -26,7 +33,7 @@ const first = getProduct(SHOWCASE[0].slug)!;
       }
     </div>
     <div class="show-grid">
-      <div class="show-media"><img id="eqImg" src={first.img} alt="Electric counterbalance forklift" /></div>
+      <div class="show-media"><img id="eqImg" src={firstSrc} width="960" height="960" alt="Electric counterbalance forklift" /></div>
       <div>
         <div id="eqInfo">
           <p class="mono show-cat">{first.cat}</p>

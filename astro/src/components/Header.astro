@@ -1,5 +1,7 @@
 ---
 import { CONTACT } from "../data/contact";
+import { IMG } from "../data/images";
+import OptimizedImage from "./OptimizedImage.astro";
 
 const topSeg = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
 const isActive = (nav: string) => topSeg === nav;
@@ -58,11 +60,7 @@ const isActive = (nav: string) => topSeg === nav;
                 </div>
               </div>
               <a class="mega-feature" href="/products/electric-reach-trucks">
-                <img
-                  src="/images/solutions-material-handling.png"
-                  alt="Electric reach truck working in a narrow warehouse aisle"
-                  loading="lazy"
-                />
+                <OptimizedImage src={IMG.solMaterial} alt="Electric reach truck working in a narrow warehouse aisle" sizes="360px" />
                 <figcaption><span class="mono">Featured</span>Electric Reach Trucks — built for high racking</figcaption>
               </a>
             </div>
@@ -153,7 +151,8 @@ const isActive = (nav: string) => topSeg === nav;
         <li><a class="nav-link" class:list={[{ active: isActive("solutions") }]} data-nav="solutions" href="/solutions">Solutions</a></li>
         <li>
           <a class="nav-link" class:list={[{ active: isActive("equipment-rental") }]} data-nav="equipment-rental" href="/equipment-rental"
-            >Equipment Rental</a>
+            >Equipment Rental</a
+          >
         </li>
         <li><a class="nav-link" class:list={[{ active: isActive("about") }]} data-nav="about" href="/about">About</a></li>
         <li><a class="nav-link" class:list={[{ active: isActive("contact") }]} data-nav="contact" href="/contact">Contact</a></li>

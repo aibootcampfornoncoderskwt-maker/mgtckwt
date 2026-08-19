@@ -1,10 +1,11 @@
 ---
 import Eyebrow from "../Eyebrow.astro";
+import OptimizedImage from "../OptimizedImage.astro";
 import { IMG } from "../../data/images";
 ---
 
 <section class="rental-band">
-  <img loading="lazy" src={IMG.rental} alt="Row of forklifts ready for dispatch in a rental depot" />
+  <OptimizedImage src={IMG.rental} alt="Row of forklifts ready for dispatch in a rental depot" sizes="100vw" />
   <div class="container">
     <div class="rental-inner on-dark">
       <Eyebrow idx="07" label="Flexible equipment access" />

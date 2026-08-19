@@ -1,0 +1,57 @@
+---
+// Renders a <picture> with AVIF + WebP responsive sources and a
+// resized PNG fallback, generated ahead of time by
+// scripts/optimize-images.py from the untouched originals archived in
+// src/assets/images/ (see public/images/optimized/).
+//
+// Deliberately not using Astro's built-in astro:assets pipeline: several
+// consumers of these exact same optimized files are plain client-side
+// TypeScript (src/scripts/showcase.ts, product-card-html.ts) rebuilding
+// <img> markup at runtime for interactive re-renders (equipment tabs,
+// product filters) — astro:assets' build-time image objects aren't
+// available there, so both the static and the dynamic paths resolve the
+// same predictable /images/optimized/{name}-{width}.{ext} filenames.
+import { toOptimizedBase } from "../data/images";
+
+interface Props {
+  src: string; // one of the IMG.* paths, e.g. "/images/hero.png"
+  alt: string;
+  class?: string;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  class: className,
+  sizes = "(min-width: 1024px) 45vw, 100vw",
+  loading = "lazy",
+  fetchpriority,
+  width = 960,
+  height = 960,
+} = Astro.props;
+
+const base = toOptimizedBase(src);
+const avifSrcset = `${base}-640.avif 640w, ${base}-960.avif 960w`;
+const webpSrcset = `${base}-640.webp 640w, ${base}-960.webp 960w`;
+const pngFallback = `${base}-640.png`;
+---
+
+<picture>
+  <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+  <img
+    src={pngFallback}
+    alt={alt}
+    class={className}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+  />
+</picture>

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Eyebrow from "../components/Eyebrow.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
 import { IMG } from "../data/images";
 
 const cats = [
@@ -26,7 +27,7 @@ const cats = [
     </div>
   </section>
   <section class="rental-band" style="border-block:1px solid var(--c-hair)">
-    <img loading="lazy" src={IMG.rental} alt="Forklifts lined up in a rental depot" />
+    <OptimizedImage src={IMG.rental} alt="Forklifts lined up in a rental depot" sizes="100vw" />
     <div class="container">
       <div class="rental-inner on-dark">
         <Eyebrow idx="—" label="Rental fleet" />

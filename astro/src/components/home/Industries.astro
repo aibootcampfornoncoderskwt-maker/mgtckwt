@@ -1,5 +1,6 @@
 ---
 import SecHead from "../SecHead.astro";
+import OptimizedImage from "../OptimizedImage.astro";
 import { INDUSTRIES } from "../../data/industries";
 ---
 
@@ -16,7 +17,7 @@ import { INDUSTRIES } from "../../data/industries";
       {
         INDUSTRIES.map((ind, i) => (
           <figure class="ind-tile">
-            <img loading="lazy" src={ind.img} alt={`${ind.t} environment`} />
+            <OptimizedImage src={ind.img} alt={`${ind.t} environment`} sizes="(min-width: 1024px) 30vw, (min-width: 700px) 50vw, 100vw" />
             <figcaption>
               <>
                 <span class="i-idx">0{i + 1}</span>

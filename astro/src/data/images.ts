@@ -1,6 +1,12 @@
 // Local, self-hosted replacements for the original image.qwenlm.ai URLs.
-// Every file below was downloaded from the original site and verified
-// (valid PNG, correct byte size) before being committed under public/images.
+// Every file below was downloaded, verified (valid PNG, correct byte
+// size), and archived unmodified under src/assets/images/. These paths
+// are no longer served directly — they're only used as lookup keys
+// (via toOptimizedBase()) into the AVIF/WebP/PNG variants that
+// scripts/optimize-images.py generates from those archived originals
+// into public/images/optimized/. Never render <img src={IMG.x}> as-is;
+// use <OptimizedImage src={IMG.x}> (or toOptimizedBase() directly from
+// client scripts) instead.
 export const IMG = {
   hero: "/images/hero.png",
   solMaterial: "/images/solutions-material-handling.png",
@@ -27,3 +33,9 @@ export const IMG = {
   whsCctv: "/images/warehouse-cctv.png",
   whsPvc: "/images/warehouse-pvc-curtains.png",
 } as const;
+
+/** "/images/hero.png" -> "/images/optimized/hero" */
+export function toOptimizedBase(imgPath: string): string {
+  const name = imgPath.replace(/^\/images\//, "").replace(/\.png$/, "");
+  return `/images/optimized/${name}`;
+}

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import EnquiryForm from "../components/forms/EnquiryForm.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
 import { IMG } from "../data/images";
 
 const blocks = [
@@ -63,7 +64,7 @@ const blocks = [
         blocks.map((b) => (
           <div class="part-block" id={`sp-${b.id}`}>
             <div class="pb-media">
-              <img loading="lazy" src={b.img} alt={b.alt} />
+              <OptimizedImage src={b.img} alt={b.alt} sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
             <div>
               <Eyebrow idx="—" label="Parts category" />

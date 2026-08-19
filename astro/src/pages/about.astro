@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Eyebrow from "../components/Eyebrow.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
 import { IMG } from "../data/images";
 
 const capabilities = [
@@ -44,7 +45,7 @@ const capabilities = [
             for operations across Kuwait — covering warehouses, logistics operations, facilities, factories and commercial organisations.
           </p>
           <div style="margin-top:30px" class="detail-media" data-clip>
-            <img loading="lazy" src={IMG.hero} alt="Warehouse operation supported by MGTC equipment" />
+            <OptimizedImage src={IMG.hero} alt="Warehouse operation supported by MGTC equipment" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
         <div>

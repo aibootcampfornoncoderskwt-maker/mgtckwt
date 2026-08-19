@@ -1,5 +1,6 @@
 ---
 import Eyebrow from "../Eyebrow.astro";
+import OptimizedImage from "../OptimizedImage.astro";
 import { IMG } from "../../data/images";
 import { CONTACT } from "../../data/contact";
 ---
@@ -36,9 +37,14 @@ import { CONTACT } from "../../data/contact";
         </div>
       </div>
       <div class="svc-media" id="svcMedia">
-        <img class="on" src={IMG.svcPreventive} alt="Technician performing scheduled forklift maintenance" />
-        <img src={IMG.svcRepair} alt="Technicians troubleshooting a forklift engine" loading="lazy" />
-        <img src={IMG.solParts} alt="Forklift service parts on a workbench" loading="lazy" />
+        <OptimizedImage
+          class="on"
+          src={IMG.svcPreventive}
+          alt="Technician performing scheduled forklift maintenance"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+        />
+        <OptimizedImage src={IMG.svcRepair} alt="Technicians troubleshooting a forklift engine" sizes="(min-width: 1024px) 45vw, 100vw" />
+        <OptimizedImage src={IMG.solParts} alt="Forklift service parts on a workbench" sizes="(min-width: 1024px) 45vw, 100vw" />
         <span class="mono">SVC / 03 — Forklift Service Bay</span>
       </div>
     </div>

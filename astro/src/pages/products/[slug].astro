@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import ProductCard from "../../components/ProductCard.astro";
+import OptimizedImage from "../../components/OptimizedImage.astro";
 import { PRODUCTS } from "../../data/products";
 import { CONTACT, WA_LINK } from "../../data/contact";
 
@@ -19,14 +20,15 @@ const related = p.related.map((s: string) => PRODUCTS.find((x) => x.slug === s))
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span class="sep">/</span><a href="/products">Products</a><span class="sep">/</span><span class="cur"
-          >{p.title}</span>
+          >{p.title}</span
+        >
       </nav>
     </div>
   </section>
   <section class="section" style="padding-top:clamp(32px,4vw,64px)">
     <div class="container">
       <div class="detail-grid">
-        <div class="detail-media" data-clip><img src={p.img} alt={p.title} /></div>
+        <div class="detail-media" data-clip><OptimizedImage src={p.img} alt={p.title} sizes="(min-width: 1024px) 55vw, 100vw" /></div>
         <div class="detail-info">
           <p class="mono cat">{p.cat}</p>
           <h1>{p.title}</h1>

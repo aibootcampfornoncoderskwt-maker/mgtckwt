@@ -1,5 +1,6 @@
 ---
 import SecHead from "../SecHead.astro";
+import OptimizedImage from "../OptimizedImage.astro";
 import { IMG } from "../../data/images";
 ---
 
@@ -16,7 +17,11 @@ import { IMG } from "../../data/images";
     <div class="sol-grid">
       <a class="sol-card" href="/products">
         <div class="sol-media">
-          <img loading="lazy" src={IMG.solMaterial} alt="Reach truck retrieving a pallet from warehouse racking" />
+          <OptimizedImage
+            src={IMG.solMaterial}
+            alt="Reach truck retrieving a pallet from warehouse racking"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+          />
         </div>
         <div class="sol-body">
           <span class="sol-num">01</span><h3 class="h3">Material Handling Equipment</h3><p>
@@ -25,7 +30,13 @@ import { IMG } from "../../data/images";
         </div>
       </a>
       <a class="sol-card" href="/services">
-        <div class="sol-media"><img loading="lazy" src={IMG.solService} alt="Technician servicing a forklift in a workshop" /></div>
+        <div class="sol-media">
+          <OptimizedImage
+            src={IMG.solService}
+            alt="Technician servicing a forklift in a workshop"
+            sizes="(min-width: 1024px) 30vw, 100vw"
+          />
+        </div>
         <div class="sol-body">
           <span class="sol-num">02</span><h3 class="h3">Service &amp; Maintenance</h3><p>
             Forklift servicing, preventive maintenance and repair support across electric, diesel and LPG trucks.
@@ -33,7 +44,9 @@ import { IMG } from "../../data/images";
         </div>
       </a>
       <a class="sol-card" href="/spare-parts">
-        <div class="sol-media"><img loading="lazy" src={IMG.solParts} alt="Forklift spare parts on a workshop bench" /></div>
+        <div class="sol-media">
+          <OptimizedImage src={IMG.solParts} alt="Forklift spare parts on a workshop bench" sizes="(min-width: 1024px) 30vw, 100vw" />
+        </div>
         <div class="sol-body">
           <span class="sol-num">03</span><h3 class="h3">Spare Parts &amp; Components</h3><p>
             Forklift spare parts, batteries, chargers and industrial tyres to keep equipment in service.
@@ -41,7 +54,13 @@ import { IMG } from "../../data/images";
         </div>
       </a>
       <a class="sol-card" href="/solutions">
-        <div class="sol-media"><img loading="lazy" src={IMG.solFacility} alt="Warehouse conveyor line between pallet racking" /></div>
+        <div class="sol-media">
+          <OptimizedImage
+            src={IMG.solFacility}
+            alt="Warehouse conveyor line between pallet racking"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+          />
+        </div>
         <div class="sol-body">
           <span class="sol-num">04</span><h3 class="h3">Warehouse &amp; Facility Solutions</h3><p>
             Conveyors, inventory systems, CCTV, BMS and industrial curtains for complete facility support.

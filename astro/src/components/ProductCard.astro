@@ -2,6 +2,7 @@
 // Keep this markup identical to src/scripts/product-card-html.ts, which
 // re-renders the same card client-side when the product filter changes.
 import type { Product } from "../data/products";
+import OptimizedImage from "./OptimizedImage.astro";
 
 interface Props {
   p: Product;
@@ -11,7 +12,7 @@ const { p } = Astro.props;
 
 <article class="p-card">
   <a class="p-card-media" href={`/products/${p.slug}`} aria-label={p.title}>
-    <img loading="lazy" src={p.img} alt={p.title} />
+    <OptimizedImage src={p.img} alt={p.title} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
     <span class="p-card-cat mono">{p.cat}</span>
   </a>
   <div class="p-card-body">

@@ -1518,7 +1518,10 @@ button {
   color: #fff;
   overflow: hidden;
 }
-.rental-band > img {
+/* descendant (not direct-child) selector: the production-hardening
+   image pipeline wraps this <img> in a <picture> for AVIF/WebP sources,
+   adding one level of nesting — a bare ">" would silently stop matching. */
+.rental-band picture > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1719,7 +1722,11 @@ button {
 /* ================= CONTACT STRIP ================= */
 .contact-strip {
   display: grid;
-  grid-template-columns: 6fr 6fr;
+  /* minmax(0,6fr) — same fix as the other grids below: this one never
+     collapses to a single column at any breakpoint in the original
+     design, so a bare 6fr track can still grow past the viewport at
+     very narrow widths. */
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: clamp(32px, 4vw, 72px);
 }
 .cs-rows {
@@ -1830,7 +1837,12 @@ button {
 }
 .p-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  /* minmax(min(310px,100%),1fr): identical to the original 310px hard
+     floor on every viewport wide enough to honor it (i.e. everywhere
+     this already looked right); only caps the floor to the available
+     width on the narrowest phones (<350px) where a fixed 310px minimum
+     alone forces horizontal scroll. */
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 22px;
 }
 .p-card {
@@ -2649,7 +2661,12 @@ button {
   .detail-grid,
   .contact-grid,
   .about-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0,1fr) instead of a bare 1fr: a bare 1fr track still
+       respects its content's max-content (nowrap CTA button) width and
+       can grow past the container, forcing horizontal scroll. This is
+       visually identical for content that already fits — it only stops
+       the track from overflowing when it doesn't. */
+    grid-template-columns: minmax(0, 1fr);
   }
   .whs-sticky {
     position: static;
@@ -2763,6 +2780,39 @@ button {
   .trust-item {
     border-left: none;
     padding-left: 0;
+  }
+}
+/* Production-hardening fix: below 431px the brand tagline (nowrap, next
+   to the logo) no longer has room next to the phone/quote/burger cluster
+   and forces horizontal scroll — a pre-existing issue in the original
+   design that was never caught at very narrow widths. Hiding the
+   decorative tagline (and its divider) here is the smallest correction:
+   the logo itself, its size, and everything ≥431px are untouched. */
+@media (max-width: 430px) {
+  .brand-tag,
+  .brand-div {
+    display: none;
+  }
+  /* Below 431px, logo + "Request a Quote" + burger no longer fit on one
+     row without shrinking type past a readable size or wrapping (both
+     disallowed). The mobile bottom action bar (.mobile-bar) already
+     shows an identical "Request Quote" CTA at this width, so the header's
+     copy is redundant here — hiding it removes the overflow without
+     touching the burger's touch target, the logo, or header height. */
+  .header-actions .btn-sm {
+    display: none;
+  }
+  /* .btn is nowrap by design (original CSS) so its own longest labels
+     ("Request Product Information", "Send Enquiry", etc.) never shrink
+     below their one-line content width — inside a flex/grid item that
+     alone is enough to push the page wider than a 320-430px phone
+     screen. Only at this narrowest tier, let a button's text wrap onto
+     a second line instead of forcing that width; buttons whose text
+     already fits on one line are unaffected. */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding-inline: 16px;
   }
 }
 /* ================= REDUCED MOTION ================= */

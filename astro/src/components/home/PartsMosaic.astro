@@ -1,5 +1,6 @@
 ---
 import SecHead from "../SecHead.astro";
+import OptimizedImage from "../OptimizedImage.astro";
 import { IMG } from "../../data/images";
 ---
 
@@ -15,27 +16,43 @@ import { IMG } from "../../data/images";
     <div class="sec-rule" aria-hidden="true"></div>
     <div class="parts-grid">
       <a class="pt-tile pt-a" href="/spare-parts?s=batteries"
-        ><img loading="lazy" src={IMG.partsBattery} alt="Forklift traction battery lifted by hoist" /><figcaption>
+        ><OptimizedImage
+          src={IMG.partsBattery}
+          alt="Forklift traction battery lifted by hoist"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        /><figcaption>
           <span class="pt-idx">P-01</span><h3>Forklift Batteries</h3><span>Traction battery supply and support</span>
         </figcaption></a
       >
       <a class="pt-tile pt-b" href="/spare-parts?s=tyres"
-        ><img loading="lazy" src={IMG.partsTyre} alt="Industrial forklift tyres stacked in a parts store" /><figcaption>
+        ><OptimizedImage
+          src={IMG.partsTyre}
+          alt="Industrial forklift tyres stacked in a parts store"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+        /><figcaption>
           <span class="pt-idx">P-02</span><h3>Industrial Tyres</h3><span>Tyres for forklifts and handling equipment</span>
         </figcaption></a
       >
       <a class="pt-tile pt-c" href="/spare-parts?s=chargers"
-        ><img loading="lazy" src={IMG.partsCharger} alt="Forklift battery charger units in a charging bay" /><figcaption>
+        ><OptimizedImage
+          src={IMG.partsCharger}
+          alt="Forklift battery charger units in a charging bay"
+          sizes="(min-width: 1024px) 33vw, 100vw"
+        /><figcaption>
           <span class="pt-idx">P-03</span><h3>Chargers</h3><span>Battery charging equipment</span>
         </figcaption></a
       >
       <a class="pt-tile pt-d" href="/spare-parts?s=forklift-parts"
-        ><img loading="lazy" src={IMG.solParts} alt="Forklift spare parts on a workbench" /><figcaption>
+        ><OptimizedImage src={IMG.solParts} alt="Forklift spare parts on a workbench" sizes="(min-width: 1024px) 33vw, 100vw" /><figcaption>
           <span class="pt-idx">P-04</span><h3>Forklift Spare Parts</h3><span>Service and repair components</span>
         </figcaption></a
       >
       <a class="pt-tile pt-e" href="/spare-parts?s=components"
-        ><img loading="lazy" src={IMG.partsComponents} alt="Maintenance components on parts shelving" /><figcaption>
+        ><OptimizedImage
+          src={IMG.partsComponents}
+          alt="Maintenance components on parts shelving"
+          sizes="(min-width: 1024px) 33vw, 100vw"
+        /><figcaption>
           <span class="pt-idx">P-05</span><h3>Maintenance Components</h3><span>Filters, hoses and fittings</span>
         </figcaption></a
       >

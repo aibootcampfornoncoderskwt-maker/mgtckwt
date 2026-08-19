@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
+import OptimizedImage from "../../components/OptimizedImage.astro";
 import { SERVICES } from "../../data/services";
 import { CONTACT } from "../../data/contact";
 
@@ -18,14 +19,15 @@ const related = s.related.map((slug: string) => SERVICES.find((x) => x.slug === 
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span class="sep">/</span><a href="/services">Services</a><span class="sep">/</span><span class="cur"
-          >{s.title}</span>
+          >{s.title}</span
+        >
       </nav>
     </div>
   </section>
   <section class="section" style="padding-top:clamp(32px,4vw,64px)">
     <div class="container">
       <div class="detail-grid">
-        <div class="detail-media" data-clip><img src={s.img} alt={s.title} /></div>
+        <div class="detail-media" data-clip><OptimizedImage src={s.img} alt={s.title} sizes="(min-width: 1024px) 55vw, 100vw" /></div>
         <div class="detail-info">
           <p class="mono cat">{s.group}</p>
           <h1>{s.title}</h1>
@@ -74,7 +76,7 @@ const related = s.related.map((slug: string) => SERVICES.find((x) => x.slug === 
             <article class="p-card">
               <a class="p-card-media" href={`/services/${r.slug}`}>
                 <>
-                  <img loading="lazy" src={r.img} alt={r.title} />
+                  <OptimizedImage src={r.img} alt={r.title} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
                   <span class="p-card-cat mono">{r.group}</span>
                 </>
               </a>

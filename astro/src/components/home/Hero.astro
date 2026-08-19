@@ -1,6 +1,7 @@
 ---
 import { IMG } from "../../data/images";
 import { CONTACT } from "../../data/contact";
+import OptimizedImage from "../OptimizedImage.astro";
 ---
 
 <section class="hero">
@@ -14,7 +15,8 @@ import { CONTACT } from "../../data/contact";
       </div>
       <h1 class="hero-title">
         <span class="line">Powering Smarter</span><span class="line">Warehouses &amp;</span><span class="line accent"
-          >Industrial Operations.</span>
+          >Industrial Operations.</span
+        >
       </h1>
       <p class="hero-sub" data-hero="sub">
         Material handling equipment, forklift maintenance, spare parts, warehouse systems and industrial solutions from one dependable
@@ -28,7 +30,13 @@ import { CONTACT } from "../../data/contact";
     </div>
     <div class="hero-media">
       <div class="hero-media-clip" data-hero="clip">
-        <img src={IMG.hero} alt="Forklift operating inside a large warehouse aisle with tall pallet racking" fetchpriority="high" />
+        <OptimizedImage
+          src={IMG.hero}
+          alt="Forklift operating inside a large warehouse aisle with tall pallet racking"
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1024px) 52vw, 100vw"
+        />
       </div>
       <span class="hero-media-tag mono">29.09° N — 48.13° E · Fahaheel, Kuwait</span>
       <span class="v-label">Kuwait • Industrial Solutions</span>

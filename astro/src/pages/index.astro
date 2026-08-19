@@ -14,11 +14,14 @@ import Process from "../components/home/Process.astro";
 import Faq from "../components/home/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
 import ContactStrip from "../components/home/ContactStrip.astro";
+import { IMG } from "../data/images";
 ---
 
 <BaseLayout
   title="MGTC Kuwait | Material Handling, Forklift & Warehouse Solutions"
   description="Material handling equipment, forklift service, spare parts, batteries, industrial tyres, warehouse systems and equipment rental in Kuwait."
+  preloadImage={IMG.hero}
+  preloadImageSizes="(min-width: 1024px) 52vw, 100vw"
 >
   <Hero />
   <Marquee />

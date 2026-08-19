@@ -18,13 +18,19 @@ import "@fontsource/dm-sans/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 
+import { toOptimizedBase } from "../data/images";
+
 interface Props {
   title: string;
   description: string;
   image?: string;
+  /** IMG.* path of this page's actual LCP image (home's hero only, so far) — preloaded as a responsive AVIF hint. */
+  preloadImage?: string;
+  preloadImageSizes?: string;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, preloadImage, preloadImageSizes = "(min-width: 1024px) 52vw, 100vw" } = Astro.props;
+const preloadBase = preloadImage ? toOptimizedBase(preloadImage) : null;
 
 // Reproduces the original SPA's #main{animation:pageIn .5s var(--ease)}
 // on every real navigation. Only #main carries a transition name, so the
@@ -54,6 +60,17 @@ const mainFadeRise: TransitionDirectionalAnimations = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <SEO title={title} description={description} image={image} />
+    {
+      preloadBase && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset={`${preloadBase}-640.avif 640w, ${preloadBase}-960.avif 960w`}
+          imagesizes={preloadImageSizes}
+        />
+      )
+    }
     <ClientRouter />
 
     <script>

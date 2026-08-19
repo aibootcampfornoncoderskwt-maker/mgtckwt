@@ -3,6 +3,13 @@ import { $, $$, onPageLoad, REDUCED } from "./dom";
 import { renderIcons } from "./lucide-icons";
 import { SHOWCASE } from "../data/showcase";
 import { PRODUCTS } from "../data/products";
+import { toOptimizedBase } from "../data/images";
+
+// #eqImg is a single plain <img> (not a <picture>) since the tab-switch
+// crossfade only ever needs one source — WebP is universally supported
+// by every realistic 2026 browser, so this skips AVIF/PNG-fallback
+// negotiation for this one dynamic swap.
+const showcaseImgSrc = (imgPath: string) => `${toOptimizedBase(imgPath)}-960.webp`;
 
 function infoHTML(i: number): string {
   const s = SHOWCASE[i];
@@ -32,7 +39,7 @@ function initShowcase(): void {
     info.innerHTML = infoHTML(i);
     renderIcons();
     const p = PRODUCTS.find((x) => x.slug === SHOWCASE[i].slug);
-    if (p) img.src = p.img;
+    if (p) img.src = showcaseImgSrc(p.img);
     img.alt = SHOWCASE[i].tab;
     count.textContent = "0" + (i + 1) + " / 0" + SHOWCASE.length;
     bar.style.width = ((i + 1) / SHOWCASE.length) * 100 + "%";
@@ -43,7 +50,7 @@ function initShowcase(): void {
     const p = PRODUCTS.find((x) => x.slug === s.slug);
     if (p) {
       const im = new Image();
-      im.src = p.img;
+      im.src = showcaseImgSrc(p.img);
     }
   });
 

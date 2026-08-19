@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Playwright test output (reports/results are regenerated per run; the
+# tests and config themselves are committed)
+playwright-report/
+test-results/
+blob-report/
