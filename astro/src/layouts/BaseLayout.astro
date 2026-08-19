@@ -24,12 +24,22 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  robots?: string;
+  jsonLd?: object | object[];
   /** IMG.* path of this page's actual LCP image (home's hero only, so far) — preloaded as a responsive AVIF hint. */
   preloadImage?: string;
   preloadImageSizes?: string;
 }
 
-const { title, description, image, preloadImage, preloadImageSizes = "(min-width: 1024px) 52vw, 100vw" } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  robots,
+  jsonLd,
+  preloadImage,
+  preloadImageSizes = "(min-width: 1024px) 52vw, 100vw",
+} = Astro.props;
 const preloadBase = preloadImage ? toOptimizedBase(preloadImage) : null;
 
 // Reproduces the original SPA's #main{animation:pageIn .5s var(--ease)}
@@ -51,6 +61,32 @@ const mainFadeRise: TransitionDirectionalAnimations = {
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>
+      // Splash pre-paint decision — must run synchronously, before any
+      // stylesheet or body content, so there is never a flash of the
+      // splash on repeat visits (default CSS state is hidden; this is
+      // the only thing that ever makes it visible) nor a flash of
+      // unstyled content before the first splash. Runs on every page
+      // (not just the homepage) because the *first* direct entry to
+      // any page this tab session must mark the splash as seen, so
+      // navigating to Home afterwards never triggers it. See
+      // src/scripts/splash.ts for the lifecycle that actually shows
+      // and closes it once this class is present.
+      (function () {
+        try {
+          var KEY = "mgtc:splash:seen";
+          var seen = sessionStorage.getItem(KEY);
+          if (location.pathname === "/" && !seen) {
+            document.documentElement.classList.add("mgtc-splash-show");
+          }
+          sessionStorage.setItem(KEY, "1");
+        } catch (e) {
+          // sessionStorage unavailable/blocked — safe no-op, the
+          // splash simply never shows rather than risking a stuck
+          // overlay or showing on every load.
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0B1F33" />
@@ -59,7 +95,7 @@ const mainFadeRise: TransitionDirectionalAnimations = {
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <SEO title={title} description={description} image={image} />
+    <SEO title={title} description={description} image={image} robots={robots} jsonLd={jsonLd} />
     {
       preloadBase && (
         <link
@@ -78,6 +114,17 @@ const mainFadeRise: TransitionDirectionalAnimations = {
     </script>
   </head>
   <body>
+    <!--
+      The splash (if this page provides one) must live outside #main:
+      #main carries transition:name + a transform-animating keyframe for
+      Astro's ClientRouter fade, and an element with an active/filling
+      transform animation establishes a containing block for
+      position:fixed descendants — a splash nested inside #main would
+      be constrained to #main's box (i.e. start below the header)
+      instead of covering the real viewport.
+    -->
+    <slot name="splash" />
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <script>

@@ -1,17 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CtaBand from "../components/CtaBand.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { SOLUTION_ITEMS } from "../data/solutions";
+import { SITE_URL } from "../data/site";
+import { webPageNode } from "../data/schema";
+
+const title = "Warehouse & Facility Solutions Kuwait | MGTC";
+const description = "Warehouse conveyors, WMS/WCS, CCTV & security, building management systems and PVC curtains in Kuwait.";
+const jsonLd = webPageNode({ url: `${SITE_URL}/solutions`, name: title, description });
 ---
 
-<BaseLayout
-  title="Warehouse & Facility Solutions Kuwait | MGTC"
-  description="Warehouse conveyors, WMS/WCS, CCTV & security, building management systems and PVC curtains in Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Solutions</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Solutions" }]} />
       <h1 class="h1">Warehouse &amp; Facility Solutions</h1>
       <p class="lead">From conveyors and inventory control to security and building management — the systems layer of your facility.</p>
     </div>

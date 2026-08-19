@@ -1,10 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import EnquiryForm from "../components/forms/EnquiryForm.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { IMG } from "../data/images";
+import { SITE_URL } from "../data/site";
+import { webPageNode } from "../data/schema";
 
 const blocks = [
   {
@@ -43,15 +46,16 @@ const blocks = [
     desc: "Filters, hoses, fittings and electrical components supporting planned maintenance and repair across equipment fleets.",
   },
 ];
+
+const title = "Forklift Spare Parts, Batteries & Tyres Kuwait | MGTC";
+const description = "Forklift spare parts, batteries, chargers, industrial tyres and maintenance components in Kuwait.";
+const jsonLd = webPageNode({ url: `${SITE_URL}/spare-parts`, name: title, description });
 ---
 
-<BaseLayout
-  title="Forklift Spare Parts, Batteries & Tyres Kuwait | MGTC"
-  description="Forklift spare parts, batteries, chargers, industrial tyres and maintenance components in Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Spare Parts</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Spare Parts" }]} />
       <h1 class="h1">Industrial Parts &amp; Equipment Support</h1>
       <p class="lead">
         Forklift spare parts, batteries, chargers, industrial tyres and maintenance components — reviewed against your equipment details.

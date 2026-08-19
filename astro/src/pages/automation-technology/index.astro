@@ -9,6 +9,18 @@ import AutomationCategoryCard from "../../components/automation/AutomationCatego
 import { AUTOMATION_CATEGORIES } from "../../data/automation";
 import { IMG } from "../../data/images";
 import { CONTACT, WA_LINK } from "../../data/contact";
+import { SITE_URL } from "../../data/site";
+import { collectionPageNode } from "../../data/schema";
+
+const title = "Automation Technology in Kuwait | MGTC";
+const description =
+  "Industrial automation technology solutions — I/O systems, controllers, HMI panels, sensor/actuator boxes, industrial Ethernet switches and edge devices — for connected control systems in Kuwait.";
+const jsonLd = collectionPageNode({
+  url: `${SITE_URL}/automation-technology`,
+  name: title,
+  description,
+  itemUrls: AUTOMATION_CATEGORIES.map((c) => `${SITE_URL}/automation-technology/${c.slug}`),
+});
 
 const controllersCategory = AUTOMATION_CATEGORIES.find((c) => c.slug === "controllers")!;
 
@@ -25,10 +37,7 @@ const capabilityHighlights = [
 ];
 ---
 
-<BaseLayout
-  title="Automation Technology in Kuwait | MGTC"
-  description="Industrial automation technology solutions — I/O systems, controllers, HMI panels, sensor/actuator boxes, industrial Ethernet switches and edge devices — for connected control systems in Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Automation Technology" }]} />

@@ -2865,6 +2865,148 @@ button {
     padding-inline: 16px;
   }
 }
+/* ================= SPLASH SCREEN =================
+   Hidden by default everywhere. Only becomes visible under
+   html.mgtc-splash-show, added synchronously pre-paint by the inline
+   script in BaseLayout's <head> — see that script and
+   src/scripts/splash.ts for the full show/hide contract, including
+   the storage-failure and non-homepage-entry cases. The two
+   `mgtc-splash-fallback-hide` / `mgtc-splash-scroll-unlock` animations
+   below are a pure-CSS safety net matching splash.ts's own 2.5s hard
+   timeout: if that script never runs at all (JS failure), the overlay
+   still fades away, stops blocking clicks, and releases scroll on its
+   own at the same limit. */
+#mgtc-splash {
+  display: none;
+}
+html.mgtc-splash-show {
+  overflow: hidden;
+  height: 100%;
+  animation: mgtc-splash-scroll-unlock 0s linear 2.5s forwards;
+}
+html.mgtc-splash-show body {
+  overflow: hidden;
+}
+html.mgtc-splash-show #mgtc-splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background: var(--c-warm);
+  animation:
+    mgtc-splash-fallback-hide 0s linear 2.5s forwards,
+    mgtc-splash-exit 550ms var(--ease) 1250ms forwards;
+}
+.mgtc-splash-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 36%, rgba(22, 101, 168, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--c-warm) 0%, #f1f3f1 100%);
+  pointer-events: none;
+}
+.mgtc-splash-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(26px, 4.5vh, 42px);
+  padding: 24px;
+}
+.mgtc-splash-logo {
+  display: block;
+  /* Overrides the site-wide img{max-width:100%} rule, which would
+     otherwise cap this against .mgtc-splash-inner's own (padded)
+     content width instead of the clamp() below actually deciding the
+     size. */
+  max-width: none;
+  width: clamp(300px, 78vw, 320px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.92);
+}
+html.mgtc-splash-show .mgtc-splash-logo {
+  animation: mgtc-splash-logo-in 380ms var(--ease) forwards;
+}
+@media (min-width: 640px) {
+  .mgtc-splash-logo {
+    width: clamp(420px, 40vw, 520px);
+  }
+}
+.mgtc-splash-loader {
+  position: relative;
+  width: clamp(180px, 46vw, 240px);
+  height: 3px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .mgtc-splash-loader {
+    width: clamp(220px, 16vw, 260px);
+  }
+}
+.mgtc-splash-loader-track {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 31, 51, 0.1);
+  border-radius: inherit;
+}
+.mgtc-splash-loader-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-orange), var(--c-blue));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+html.mgtc-splash-show .mgtc-splash-loader-fill {
+  animation: mgtc-splash-loader-fill 900ms cubic-bezier(0.65, 0, 0.35, 1) 350ms forwards;
+}
+@keyframes mgtc-splash-logo-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes mgtc-splash-loader-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mgtc-splash-loader-fill-reduced {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mgtc-splash-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes mgtc-splash-exit-reduced {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mgtc-splash-fallback-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes mgtc-splash-scroll-unlock {
+  to {
+    overflow: visible;
+    height: auto;
+  }
+}
 /* ================= REDUCED MOTION ================= */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
@@ -2878,6 +3020,22 @@ button {
   }
   #main {
     animation: none;
+  }
+  /* Splash: a short static logo presentation with no scale/slide
+     motion, fading out quickly (~600ms total) instead of the full
+     ~1.8s sequence. */
+  html.mgtc-splash-show .mgtc-splash-logo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  html.mgtc-splash-show .mgtc-splash-loader-fill {
+    animation: mgtc-splash-loader-fill-reduced 250ms linear forwards;
+  }
+  html.mgtc-splash-show #mgtc-splash {
+    animation:
+      mgtc-splash-fallback-hide 0s linear 2.5s forwards,
+      mgtc-splash-exit-reduced 200ms linear 400ms forwards;
   }
   * {
     transition-duration: 0.01ms !important;

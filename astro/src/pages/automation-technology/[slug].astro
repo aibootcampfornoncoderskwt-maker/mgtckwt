@@ -7,6 +7,8 @@ import OptimizedImage from "../../components/OptimizedImage.astro";
 import AutomationCategoryCard from "../../components/automation/AutomationCategoryCard.astro";
 import { AUTOMATION_CATEGORIES, getRelatedCategories, type AutomationCategory } from "../../data/automation";
 import { CONTACT, WA_LINK } from "../../data/contact";
+import { SITE_URL } from "../../data/site";
+import { webPageNode } from "../../data/schema";
 
 export function getStaticPaths() {
   return AUTOMATION_CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -14,9 +16,10 @@ export function getStaticPaths() {
 
 const { category: c } = Astro.props as { category: AutomationCategory };
 const related = getRelatedCategories(c);
+const jsonLd = webPageNode({ url: `${SITE_URL}/automation-technology/${c.slug}`, name: c.name, description: c.seoDescription });
 ---
 
-<BaseLayout title={c.seoTitle} description={c.seoDescription}>
+<BaseLayout title={c.seoTitle} description={c.seoDescription} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs

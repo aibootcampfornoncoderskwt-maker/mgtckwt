@@ -1,10 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import OptimizedImage from "../../components/OptimizedImage.astro";
 import { SERVICES } from "../../data/services";
 import { CONTACT } from "../../data/contact";
+import { SITE_URL } from "../../data/site";
+import { serviceNode } from "../../data/schema";
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -12,16 +15,13 @@ export function getStaticPaths() {
 
 const { s } = Astro.props;
 const related = s.related.map((slug: string) => SERVICES.find((x) => x.slug === slug)).filter(Boolean);
+const jsonLd = serviceNode({ url: `${SITE_URL}/services/${s.slug}`, name: s.title, description: s.intro });
 ---
 
-<BaseLayout title={`${s.title} | MGTC Kuwait`} description={s.intro} image={s.img}>
+<BaseLayout title={`${s.title} | MGTC Kuwait`} description={s.intro} image={s.img} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span class="sep">/</span><a href="/services">Services</a><span class="sep">/</span><span class="cur"
-          >{s.title}</span
-        >
-      </nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.title }]} />
     </div>
   </section>
   <section class="section" style="padding-top:clamp(32px,4vw,64px)">

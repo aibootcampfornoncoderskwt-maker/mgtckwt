@@ -1,9 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { IMG } from "../data/images";
+import { SITE_URL } from "../data/site";
+import { webPageNode } from "../data/schema";
+
+const title = "About MGTC | Industrial Solutions Company, Kuwait";
+const description = "MGTC — industrial and commercial solutions provider in Fahaheel, Kuwait.";
+const jsonLd = webPageNode({ url: `${SITE_URL}/about`, name: title, description, type: "AboutPage" });
 
 const capabilities = [
   "Material handling equipment",
@@ -21,13 +28,10 @@ const capabilities = [
 ];
 ---
 
-<BaseLayout
-  title="About MGTC | Industrial Solutions Company, Kuwait"
-  description="MGTC — industrial and commercial solutions provider in Fahaheel, Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">About</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
       <h1 class="h1">Industrial support built around operational needs.</h1>
       <p class="lead">
         MGTC — Modern Global Technologies Company is an industrial and commercial solutions provider based in Fahaheel, Kuwait.

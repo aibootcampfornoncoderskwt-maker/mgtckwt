@@ -1,18 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { PRODUCTS } from "../../data/products";
 import { FILTERS } from "../../data/showcase";
+import { SITE_URL } from "../../data/site";
+import { collectionPageNode } from "../../data/schema";
+
+const title = "Material Handling Equipment in Kuwait | MGTC";
+const description = "Diesel, LPG and electric forklifts, reach trucks, stackers, pallet trucks, order pickers and scissor lifts in Kuwait.";
+const jsonLd = collectionPageNode({
+  url: `${SITE_URL}/products`,
+  name: title,
+  description,
+  itemUrls: PRODUCTS.map((p) => `${SITE_URL}/products/${p.slug}`),
+});
 ---
 
-<BaseLayout
-  title="Material Handling Equipment in Kuwait | MGTC"
-  description="Diesel, LPG and electric forklifts, reach trucks, stackers, pallet trucks, order pickers and scissor lifts in Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Products</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
       <h1 class="h1">Material Handling Equipment</h1>
       <p class="lead">
         Forklifts, reach trucks, stackers, pallet trucks, order pickers and access equipment — supplied with service and parts support. All

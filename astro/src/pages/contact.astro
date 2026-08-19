@@ -1,16 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import EnquiryForm from "../components/forms/EnquiryForm.astro";
 import { CONTACT, WA_LINK } from "../data/contact";
+import { SITE_URL } from "../data/site";
+import { webPageNode } from "../data/schema";
+
+const title = "Contact MGTC | Request a Quote — Kuwait";
+const description = "Contact MGTC in Fahaheel, Kuwait. Phone / WhatsApp 55570617 · info@mgtckw.com.";
+const jsonLd = webPageNode({ url: `${SITE_URL}/contact`, name: title, description, type: "ContactPage" });
 ---
 
-<BaseLayout
-  title="Contact MGTC | Request a Quote — Kuwait"
-  description="Contact MGTC in Fahaheel, Kuwait. Phone / WhatsApp 55570617 · info@mgtckw.com."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Contact</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <h1 class="h1">Let’s discuss your requirement.</h1>
       <p class="lead">Modern Global Technologies Company — Fahaheel, Kuwait. Send an enquiry and the team will review your requirement.</p>
     </div>

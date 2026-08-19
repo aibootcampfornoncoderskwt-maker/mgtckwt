@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import OptimizedImage from "../../components/OptimizedImage.astro";
 import { PRODUCTS } from "../../data/products";
 import { CONTACT, WA_LINK } from "../../data/contact";
+import { SITE_URL } from "../../data/site";
+import { webPageNode } from "../../data/schema";
 
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -13,16 +16,13 @@ export function getStaticPaths() {
 
 const { p } = Astro.props;
 const related = p.related.map((s: string) => PRODUCTS.find((x) => x.slug === s)).filter(Boolean);
+const jsonLd = webPageNode({ url: `${SITE_URL}/products/${p.slug}`, name: p.title, description: p.short });
 ---
 
-<BaseLayout title={`${p.title} | MGTC Kuwait`} description={p.short} image={p.img}>
+<BaseLayout title={`${p.title} | MGTC Kuwait`} description={p.short} image={p.img} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span class="sep">/</span><a href="/products">Products</a><span class="sep">/</span><span class="cur"
-          >{p.title}</span
-        >
-      </nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: p.title }]} />
     </div>
   </section>
   <section class="section" style="padding-top:clamp(32px,4vw,64px)">

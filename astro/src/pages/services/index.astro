@@ -1,17 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import OptimizedImage from "../../components/OptimizedImage.astro";
 import { SERVICES } from "../../data/services";
+import { SITE_URL } from "../../data/site";
+import { collectionPageNode } from "../../data/schema";
+
+const title = "Forklift Service & Industrial Maintenance Kuwait | MGTC";
+const description = "Forklift repair, preventive maintenance, conveyor installation, dock & door service, CCTV and BMS in Kuwait.";
+const jsonLd = collectionPageNode({
+  url: `${SITE_URL}/services`,
+  name: title,
+  description,
+  itemUrls: SERVICES.map((s) => `${SITE_URL}/services/${s.slug}`),
+});
 ---
 
-<BaseLayout
-  title="Forklift Service & Industrial Maintenance Kuwait | MGTC"
-  description="Forklift repair, preventive maintenance, conveyor installation, dock & door service, CCTV and BMS in Kuwait."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="cur">Services</span></nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
       <h1 class="h1">Industrial Service &amp; Maintenance</h1>
       <p class="lead">
         Forklift service, preventive maintenance, equipment repair and industrial facility services — coordinated through one team.

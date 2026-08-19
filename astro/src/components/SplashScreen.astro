@@ -1,0 +1,24 @@
+---
+// Homepage-only, first-entry-per-tab-session splash. Rendered as the
+// first child of #main (see src/pages/index.astro) so it visually
+// covers the header/footer/etc. via its own fixed overlay without
+// needing to live in BaseLayout. Whether it's actually shown is
+// decided by a tiny synchronous pre-paint script in BaseLayout's
+// <head> (adds `mgtc-splash-show` to <html> before first paint, from
+// sessionStorage — see that script for the full contract). This
+// component's own CSS is hidden by default and only becomes visible
+// under that html class, so there is nothing to flash on repeat
+// visits. Lifecycle (entrance/exit timing, inert handling, cleanup,
+// the hero-animation handoff) lives in src/scripts/splash.ts.
+---
+
+<div id="mgtc-splash" class="mgtc-splash" aria-hidden="true">
+  <div class="mgtc-splash-bg" aria-hidden="true"></div>
+  <div class="mgtc-splash-inner">
+    <img class="mgtc-splash-logo" src="/mgtc-logo.png" alt="" width="434" height="150" />
+    <div class="mgtc-splash-loader" role="status" aria-label="Loading MGTC website">
+      <span class="mgtc-splash-loader-track" aria-hidden="true"></span>
+      <span class="mgtc-splash-loader-fill" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>

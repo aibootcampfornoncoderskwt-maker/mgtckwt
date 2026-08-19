@@ -160,16 +160,22 @@ test.describe("Automation SEO metadata", () => {
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
   });
 
-  test("LocalBusiness JSON-LD is still present on automation pages", async ({ page }) => {
+  test("automation pages reference the site's Organization via @id rather than re-declaring LocalBusiness", async ({ page }) => {
+    // The full LocalBusiness entity (name, phone, address, etc.) is declared
+    // once, on the homepage, with a stable @id — internal pages (including
+    // automation category pages) link to it via `about: { "@id": ... }`
+    // instead of duplicating it, avoiding conflicting entities across pages.
+    // See src/data/schema.ts.
     await page.goto("/automation-technology/edge-devices-ipcs");
     const scripts = page.locator('script[type="application/ld+json"]');
     const count = await scripts.count();
-    let found = false;
+    const nodes: any[] = [];
     for (let i = 0; i < count; i++) {
-      const data = JSON.parse((await scripts.nth(i).textContent()) ?? "{}");
-      if (data["@type"] === "LocalBusiness") found = true;
+      nodes.push(JSON.parse((await scripts.nth(i).textContent()) ?? "{}"));
     }
-    expect(found).toBe(true);
+    expect(nodes.some((n) => n["@type"] === "LocalBusiness")).toBe(false);
+    const webPage = nodes.find((n) => n["@type"] === "WebPage");
+    expect(webPage?.about?.["@id"]).toBe("https://www.mgtckw.com/#organization");
   });
 });
 

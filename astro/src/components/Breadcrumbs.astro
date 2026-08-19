@@ -23,7 +23,7 @@ const jsonLd = {
     "@type": "ListItem",
     position: i + 1,
     name: item.label,
-    ...(item.href ? { item: new URL(item.href, SITE_URL).toString() } : {}),
+    ...(item.href ? { item: new URL(item.href, SITE_URL).toString().replace(/\/$/, "") || SITE_URL } : {}),
   })),
 };
 ---

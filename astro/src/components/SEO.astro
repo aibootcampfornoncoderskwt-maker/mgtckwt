@@ -1,26 +1,38 @@
 ---
-import { SITE_URL, LOCAL_BUSINESS_SCHEMA } from "../data/site";
-import { IMG, toOptimizedBase } from "../data/images";
+import { SITE_URL } from "../data/site";
+import { toOptimizedBase } from "../data/images";
 
 interface Props {
   title: string;
   description: string;
+  /** One of IMG.* — the page's own content image, used as its share image. Omit to use the site default. */
   image?: string;
+  /** e.g. "index, follow" (default) or "noindex, follow" for non-public pages. */
+  robots?: string;
+  /** Pre-built JSON-LD object (or array of them) from src/data/schema.ts. */
+  jsonLd?: object | object[];
 }
 
-const { title, description, image = IMG.hero } = Astro.props;
+const { title, description, image, robots = "index, follow", jsonLd } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).toString().replace(/\/$/, "") || SITE_URL;
+
 // Social-link crawlers (Slack, iMessage, older scrapers, etc.) don't
-// reliably support AVIF/WebP for OG previews — resolve to the widest
-// PNG variant actually generated for this image, not the raw
-// (unserved, archived-only) original path.
-const ogImageUrl = new URL(`${toOptimizedBase(image)}-640.png`, SITE_URL).toString();
+// reliably support AVIF/WebP for OG previews. Pages with their own
+// content image (products/services/automation categories) share that
+// photo, resolved to the widest generated PNG variant; every other
+// page falls back to the dedicated 1200x630 default share image.
+const ogImageUrl = image
+  ? new URL(`${toOptimizedBase(image)}-640.png`, SITE_URL).toString()
+  : new URL("/images/og-image.jpg", SITE_URL).toString();
+
+const jsonLdNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -28,10 +40,11 @@ const ogImageUrl = new URL(`${toOptimizedBase(image)}-640.png`, SITE_URL).toStri
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:site_name" content="MGTC — Modern Global Technologies Company" />
+<meta property="og:locale" content="en_KW" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(LOCAL_BUSINESS_SCHEMA)} />
+{jsonLdNodes.map((node) => <script type="application/ld+json" is:inline set:html={JSON.stringify(node)} />)}
