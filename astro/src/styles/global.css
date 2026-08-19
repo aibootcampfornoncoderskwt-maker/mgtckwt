@@ -388,9 +388,13 @@ button {
   object-fit: contain;
   transition: height 0.35s var(--ease);
 }
-.brand-logo:not(.logo-fb) {
-  mix-blend-mode: multiply;
-}
+/* mix-blend-mode: multiply previously applied here was a leftover from
+   the original site's SVG-monogram logo-fallback system (.logo-fb),
+   which no longer exists in this app. The current logo PNG already has
+   true alpha transparency (verified: binary 0/255 alpha, no white
+   matte to remove), so multiply was only darkening/muddying its true
+   colors against the page background rather than fixing anything —
+   removed so the logo renders at its real, unmodified colors. */
 .logo-chip .brand-logo {
   mix-blend-mode: normal;
 }
@@ -893,7 +897,11 @@ button {
 }
 .hero-sub {
   font-size: clamp(1.02rem, 1.3vw, 1.2rem);
-  color: var(--c-steel);
+  /* Darker than --c-steel (used for body copy elsewhere) specifically
+     for this paragraph's readability against the off-white hero
+     background — same navy/steel hue family, ~7:1 contrast on
+     --c-warm vs. the shared token's ~4.6:1. */
+  color: #4a5661;
   max-width: 520px;
   margin-bottom: 34px;
 }
@@ -901,6 +909,7 @@ button {
   display: flex;
   align-items: center;
   gap: 16px;
+  row-gap: 12px;
   flex-wrap: wrap;
 }
 .hero-call {
@@ -911,6 +920,13 @@ button {
   font-size: 12.5px;
   letter-spacing: 0.08em;
   color: var(--c-navy);
+  /* Padding + matching negative margin expands the tap target to a
+     comfortable size without shifting the visible text/icon position
+     or adding a background/border — the phone action stays visually
+     lighter than the two buttons either side of it. */
+  padding: 12px 4px;
+  margin: -12px -4px;
+  border-radius: var(--r);
 }
 .hero-call .lic {
   width: 15px;
@@ -955,15 +971,6 @@ button {
   border-radius: 2px;
   letter-spacing: 0.14em;
   z-index: 2;
-}
-.hero .v-label {
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  color: #fff;
-  mix-blend-mode: difference;
-  opacity: 0.8;
 }
 .trust-wrap {
   border-top: 1px solid var(--c-hair);
@@ -2684,9 +2691,6 @@ button {
   }
   .hero-media-tag {
     left: 16px;
-  }
-  .hero .v-label {
-    display: none;
   }
   .hero::before {
     display: none;
