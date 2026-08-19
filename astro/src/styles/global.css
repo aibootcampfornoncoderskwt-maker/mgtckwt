@@ -356,6 +356,13 @@ button {
   height: var(--header-h);
   transition: height 0.35s var(--ease);
   min-width: 0;
+  /* Automation Technology hardening: nine nav items (with "Automation
+     Technology" being the longest label in the bar) need more room than
+     the site's normal 1440px content cap provides. Widening just the
+     header's own container — not .container generally, which every
+     other section still uses at 1440px — lets very wide screens use the
+     extra space they actually have instead of being artificially capped. */
+  max-width: 1600px;
 }
 .site-header.scrolled .header-inner {
   height: var(--header-h-s);
@@ -410,18 +417,24 @@ button {
 .main-nav ul {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
 }
 .main-nav .nav-btn,
 .main-nav .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 12px 13px;
+  /* Automation Technology hardening: nine items (including the
+     22-character "Automation Technology" label) need tighter base
+     padding than the original seven-item bar did — 12px 13px was
+     comfortable at 7 items but no width, including the widened
+     1600px header cap above, has room for it at 9. Reduced to the
+     amount that closes the measured shortfall, not further. */
+  padding: 12px 7px;
   font-family: var(--f-display);
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--c-navy);
   position: relative;
@@ -432,8 +445,8 @@ button {
 .main-nav .nav-link::after {
   content: "";
   position: absolute;
-  left: 13px;
-  right: 13px;
+  left: 7px;
+  right: 7px;
   bottom: 6px;
   height: 2px;
   background: var(--c-orange);
@@ -464,6 +477,33 @@ button {
 }
 .nav-link.active {
   color: var(--c-blue);
+}
+/* Automation Technology's parent label is a real link (navigates to
+   /automation-technology on click) with a separate small chevron
+   button next to it for opening/closing the dropdown — this avoids the
+   click-to-navigate vs. click-to-toggle conflict a single combined
+   control would have. */
+.mega-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px 12px 2px;
+  color: var(--c-navy);
+  transition: color 0.2s;
+}
+.mega-toggle:hover {
+  color: var(--c-blue);
+}
+.mega-toggle .lic {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s;
+}
+.main-nav li.open .mega-toggle {
+  color: var(--c-blue);
+}
+.main-nav li.open .mega-toggle .lic {
+  transform: rotate(180deg);
 }
 .header-actions {
   display: flex;
@@ -678,6 +718,20 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 16px 2px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* "Home" has no sub-items, so it's a plain link styled like the
+   accordion buttons above/below it rather than a non-functional
+   accordion with an empty panel. */
+.m-home-link {
+  display: block;
   padding: 16px 2px;
   font-family: var(--f-display);
   font-weight: 700;
@@ -2464,7 +2518,7 @@ button {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
   gap: 40px;
   padding: clamp(56px, 7vw, 92px) 0 48px;
 }
@@ -2568,23 +2622,23 @@ button {
   }
 }
 /* ================= RESPONSIVE ================= */
-/* Desktop: logo stands alone — tagline only when nav is collapsed. */
-@media (min-width: 1181px) {
+/* Desktop: logo stands alone — tagline only when nav is collapsed.
+   Threshold raised from 1181px to 1350px alongside the burger-collapse
+   breakpoint below — see that rule for why. */
+@media (min-width: 1350px) {
   .brand-tag,
   .brand-div {
     display: none;
   }
 }
-/* Density breakpoint: keep header on one clean row 1181–1440px. */
-@media (max-width: 1380px) {
+/* Density breakpoint: keep header on one clean row. Nav padding/font
+   are already compact at every width now (nine items), so this tier's
+   remaining job is the phone number, CTA button and header gap. Raised
+   from 1380px to 1440px: with two extra nav items the 1381-1439px
+   range needs the same density as 1380px and below to avoid overlap. */
+@media (max-width: 1440px) {
   .header-phone span {
     display: none;
-  }
-  .main-nav .nav-btn,
-  .main-nav .nav-link {
-    padding: 12px 9px;
-    font-size: 12px;
-    letter-spacing: 0.04em;
   }
   .header-actions .btn-sm {
     padding: 8px 14px;
@@ -2595,17 +2649,15 @@ button {
     gap: 16px;
   }
 }
-@media (max-width: 1280px) {
-  .main-nav ul {
-    gap: 0;
-  }
-  .main-nav .nav-btn,
-  .main-nav .nav-link {
-    padding: 12px 8px;
-    font-size: 11.5px;
-  }
-}
-@media (max-width: 1180px) {
+/* Automation Technology hardening: nine nav items (with "Automation
+   Technology" as the longest label) cannot fit without either
+   unreadable compression or overlap below ~1350px, even at maximum
+   reasonable density — measured empirically across the whole
+   1181-1600px range. Raised from 1180px to 1349px so the header
+   cleanly switches to the burger menu instead of forcing a squeeze;
+   1350px and up shows the full desktop nav with the density tier
+   above already keeping it non-overlapping down to that point. */
+@media (max-width: 1349px) {
   .main-nav {
     display: none;
   }

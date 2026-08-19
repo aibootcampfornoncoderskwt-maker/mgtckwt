@@ -15,6 +15,30 @@ export function trackErrors(page: Page) {
   };
 }
 
+/**
+ * Same as trackErrors but also captures console *warnings* — added
+ * after a real bug (lucide's kebab-case-vs-PascalCase icon lookup) was
+ * found to only ever log at "warning" level, invisible to trackErrors
+ * alone. Used on the new automation pages so a similar class of
+ * regression can't slip through silently again.
+ */
+export function trackErrorsAndWarnings(page: Page) {
+  const consoleErrors: string[] = [];
+  const consoleWarnings: string[] = [];
+  const pageErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "warning") consoleWarnings.push(msg.text());
+  });
+  page.on("pageerror", (err) => pageErrors.push(String(err)));
+  return {
+    consoleErrors,
+    consoleWarnings,
+    pageErrors,
+    all: () => [...consoleErrors, ...consoleWarnings, ...pageErrors],
+  };
+}
+
 /** Collects failed local (same-origin) requests — used to catch broken local images/assets. */
 export function trackFailedLocalRequests(page: Page, baseURL: string) {
   const failed: string[] = [];

@@ -1,0 +1,41 @@
+---
+// Visible breadcrumb trail (same markup pattern already used inline on
+// every product/service detail page) plus matching BreadcrumbList
+// structured data. Centralized here so the automation landing + 7
+// category pages don't each hand-roll the same markup.
+import { SITE_URL } from "../data/site";
+
+export interface Crumb {
+  label: string;
+  href?: string; // omit on the current (last) page
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, SITE_URL).toString() } : {}),
+  })),
+};
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  {
+    items.map((item, i) => (
+      <>
+        {i > 0 && <span class="sep">/</span>}
+        {item.href ? <a href={item.href}>{item.label}</a> : <span class="cur">{item.label}</span>}
+      </>
+    ))
+  }
+</nav>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

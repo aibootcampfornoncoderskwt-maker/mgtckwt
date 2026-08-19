@@ -1,10 +1,13 @@
 ---
 import { CONTACT } from "../data/contact";
 import { IMG } from "../data/images";
+import { AUTOMATION_CATEGORIES } from "../data/automation";
 import OptimizedImage from "./OptimizedImage.astro";
 
 const topSeg = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
 const isActive = (nav: string) => topSeg === nav;
+const isHome = Astro.url.pathname === "/";
+const featured = AUTOMATION_CATEGORIES[0];
 ---
 
 <header class="site-header" id="siteHeader">
@@ -28,6 +31,7 @@ const isActive = (nav: string) => topSeg === nav;
     </a>
     <nav class="main-nav" aria-label="Primary">
       <ul>
+        <li><a class="nav-link" class:list={[{ active: isHome }]} data-nav="home" href="/">Home</a></li>
         <li class="has-menu">
           <button class="nav-btn" data-menu="products" aria-expanded="false">Products <i data-lucide="chevron-down" class="lic"></i></button
           >
@@ -113,6 +117,43 @@ const isActive = (nav: string) => topSeg === nav;
                 </div>
                 <a class="btn btn-primary btn-sm" href="/contact?type=service">Request Service</a>
               </div>
+            </div>
+          </div>
+        </li>
+        <li class="has-menu">
+          <a
+            class="nav-link nav-btn"
+            class:list={[{ active: isActive("automation-technology") }]}
+            data-nav="automation-technology"
+            href="/automation-technology"
+          >
+            Automation
+          </a>
+          <button
+            class="mega-toggle"
+            data-menu="automation"
+            aria-expanded="false"
+            aria-controls="mega-automation-panel"
+            aria-label="Toggle Automation menu"
+          >
+            <i data-lucide="chevron-down" class="lic"></i>
+          </button>
+          <div class="mega-panel" id="mega-automation-panel" role="region" aria-label="Automation menu">
+            <div class="mega-inner" style="grid-template-columns:1.3fr .9fr">
+              <div class="mega-group">
+                <h4>Automation Categories</h4>
+                <p class="mega-sub">Industrial automation technology for connected control systems.</p>
+                <div class="mega-links">
+                  {AUTOMATION_CATEGORIES.map((c) => <a href={`/automation-technology/${c.slug}`}>{c.name}</a>)}
+                </div>
+              </div>
+              <a class="mega-feature" href={`/automation-technology/${featured.slug}`}>
+                <OptimizedImage src={featured.img} alt={featured.imageAlt} sizes="360px" />
+                <figcaption>
+                  <span class="mono">Featured</span>
+                  {featured.name} — {featured.shortDescription}
+                </figcaption>
+              </a>
             </div>
           </div>
         </li>

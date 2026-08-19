@@ -12,7 +12,16 @@
 
   // The legacy SPA had exactly these top-level routes; anything else
   // (including the retired "/logo-setup" utility page) falls back home.
-  const known = new Set(["products", "services", "spare-parts", "solutions", "equipment-rental", "about", "contact"]);
+  const known = new Set([
+    "products",
+    "services",
+    "spare-parts",
+    "solutions",
+    "equipment-rental",
+    "about",
+    "contact",
+    "automation-technology",
+  ]);
 
   let newPath = "/";
   if (segs.length > 0 && known.has(segs[0])) {

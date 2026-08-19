@@ -1,5 +1,6 @@
 ---
 import { CONTACT } from "../data/contact";
+import { AUTOMATION_CATEGORIES } from "../data/automation";
 ---
 
 <footer class="site-footer">
@@ -43,6 +44,11 @@ import { CONTACT } from "../data/contact";
         <a href="/services/dock-door-service">Dock &amp; Door Service</a>
         <a href="/services/cctv-security">CCTV &amp; Security</a>
         <a href="/services">All Services →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Automation</h4>
+        {AUTOMATION_CATEGORIES.slice(0, 5).map((c) => <a href={`/automation-technology/${c.slug}`}>{c.name}</a>)}
+        <a href="/automation-technology">All Automation Technology →</a>
       </div>
       <div class="footer-col">
         <h4>Solutions</h4>

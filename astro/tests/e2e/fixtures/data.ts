@@ -41,6 +41,35 @@ export const ALL_ROUTES = [
   "/services/pvc-curtains",
   "/solutions",
   "/spare-parts",
+  "/automation-technology",
+  "/automation-technology/io-systems",
+  "/automation-technology/controllers",
+  "/automation-technology/engineering-tools",
+  "/automation-technology/touch-panels-hmi",
+  "/automation-technology/sensor-actuator-boxes",
+  "/automation-technology/industrial-ethernet-switches",
+  "/automation-technology/edge-devices-ipcs",
+];
+
+export const AUTOMATION_ROUTES = [
+  "/automation-technology",
+  "/automation-technology/io-systems",
+  "/automation-technology/controllers",
+  "/automation-technology/engineering-tools",
+  "/automation-technology/touch-panels-hmi",
+  "/automation-technology/sensor-actuator-boxes",
+  "/automation-technology/industrial-ethernet-switches",
+  "/automation-technology/edge-devices-ipcs",
+];
+
+export const AUTOMATION_CATEGORY_SLUGS = [
+  "io-systems",
+  "controllers",
+  "engineering-tools",
+  "touch-panels-hmi",
+  "sensor-actuator-boxes",
+  "industrial-ethernet-switches",
+  "edge-devices-ipcs",
 ];
 
 // Representative subset used by checks that don't need every route
@@ -58,12 +87,18 @@ export const SAMPLE_ROUTES = [
   "/contact",
 ];
 
-// Widths required by the production-hardening brief: the original
-// responsive-parity set plus the additional narrow-phone set added when
-// the mobile overflow bug was found and fixed.
+// Widths required across both hardening units: the production-hardening
+// brief's original set, plus the Automation Technology unit's explicit
+// list (1600 down to 320px). 1350 is included in addition to the
+// brief's own list because it's the exact measured fit boundary for the
+// new nine-item nav — see header-overlap.spec.ts.
 export const OVERFLOW_WIDTHS = [
-  1600, 1440, 1366, 1280, 1181, 1200, 1250, 1300, 1350, 1380, 1400, 1180, 1024, 768, 430, 414, 390, 375, 360, 320,
+  1600, 1440, 1400, 1380, 1366, 1350, 1300, 1280, 1250, 1200, 1181, 1180, 1024, 768, 430, 414, 390, 375, 360, 320,
 ];
 
-// The documented header-overlap fix zone.
-export const HEADER_OVERLAP_WIDTHS = [1181, 1200, 1250, 1280, 1300, 1350, 1380, 1400];
+// Desktop nav is visible at >=1350px and collapses to the burger menu
+// at <=1349px (raised from the original 1180px threshold — see the
+// "Automation Technology hardening" comments in global.css for why).
+// This list spans both sides of that boundary.
+export const HEADER_OVERLAP_WIDTHS = [1181, 1200, 1250, 1280, 1300, 1350, 1366, 1380, 1400, 1440, 1600];
+export const DESKTOP_NAV_MIN_WIDTH = 1350;

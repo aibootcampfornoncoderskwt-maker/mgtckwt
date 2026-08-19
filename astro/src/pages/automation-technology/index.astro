@@ -1,0 +1,217 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import SecHead from "../../components/SecHead.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import OptimizedImage from "../../components/OptimizedImage.astro";
+import AutomationCategoryCard from "../../components/automation/AutomationCategoryCard.astro";
+import { AUTOMATION_CATEGORIES } from "../../data/automation";
+import { IMG } from "../../data/images";
+import { CONTACT, WA_LINK } from "../../data/contact";
+
+const controllersCategory = AUTOMATION_CATEGORIES.find((c) => c.slug === "controllers")!;
+
+const allIndustries = Array.from(new Set(AUTOMATION_CATEGORIES.flatMap((c) => c.industries)));
+
+const capabilityHighlights = [
+  "Distributed and remote I/O for field-device connectivity",
+  "Industrial controller and PLC-based control architecture",
+  "Engineering support across configuration, commissioning and diagnostics",
+  "HMI touch panels for operator visualization and control",
+  "Field-level sensor and actuator distribution",
+  "Industrial Ethernet switching for reliable plant networks",
+  "Edge devices and industrial PCs for local data handling",
+];
+---
+
+<BaseLayout
+  title="Automation Technology in Kuwait | MGTC"
+  description="Industrial automation technology solutions — I/O systems, controllers, HMI panels, sensor/actuator boxes, industrial Ethernet switches and edge devices — for connected control systems in Kuwait."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Automation Technology" }]} />
+      <h1 class="h1">Industrial Automation Technology</h1>
+      <p class="lead">
+        Connected control-system technology for modern industrial operations — from field-level I/O and sensor distribution through to
+        controllers, HMI panels, industrial networking and edge devices. Contact MGTC to discuss project requirements.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <Eyebrow idx="01" label="Introduction" />
+          <h2 class="h3">A connected technology layer for industrial control.</h2>
+          <p style="color:var(--c-steel);margin-top:16px">
+            Industrial automation technology brings field devices, control logic, operator interfaces and networking together into one
+            coordinated system. MGTC supports the technology categories that make up this layer — helping operations connect field-level
+            signals, coordinate control, visualize status, and move data reliably across a plant network. Applications may include new
+            system builds, retrofits and upgrades to existing control architecture.
+          </p>
+        </div>
+        <div style="margin-top:30px" class="detail-media" data-clip>
+          <OptimizedImage src={IMG.autoHero} alt="Control room corridor with rows of automation cabinets and an engineer walking between them" sizes="(min-width: 1024px) 45vw, 100vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--c-surface)">
+    <div class="container">
+      <SecHead
+        idx="02"
+        label="Automation categories"
+        h2="Seven categories, one connected system."
+        lead="Explore the automation technology categories MGTC supports — each page covers capabilities, applications and integration possibilities in more detail."
+        tag="CATEGORIES"
+      />
+      <div class="p-grid">
+        {AUTOMATION_CATEGORIES.map((c) => <AutomationCategoryCard category={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="rental-band" style="border-block:1px solid var(--c-hair)">
+    <OptimizedImage src={IMG.autoHero} alt="Control room corridor with rows of automation cabinets" sizes="100vw" />
+    <div class="container">
+      <div class="rental-inner on-dark">
+        <Eyebrow idx="—" label="Automation scope" />
+        <h2 class="h2 up" style="font-size:clamp(1.9rem,3vw,3rem)">From field signal to facility control.</h2>
+        <p>Share your automation requirement — MGTC will review suitable technology and coordinate next steps with your team.</p>
+        <a class="btn btn-white" href="/contact?type=automation">Request Automation Information <i data-lucide="arrow-right" class="lic"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <Eyebrow idx="03" label="Capabilities overview" />
+          <h2 class="h2">Industrial automation capabilities.</h2>
+          <p class="lead" style="margin-top:18px">
+            A summary of what MGTC's automation technology categories cover, end to end.
+          </p>
+        </div>
+        <ul class="cap-list">
+          {capabilityHighlights.map((c) => (
+            <li>
+              <i data-lucide="check" class="lic" />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--c-surface)">
+    <div class="container">
+      <div class="about-grid">
+        <div class="detail-media" data-clip>
+          <OptimizedImage src={controllersCategory.img} alt={controllersCategory.imageAlt} sizes="(min-width: 1024px) 45vw, 100vw" />
+        </div>
+        <div>
+          <Eyebrow idx="04" label="Integration" />
+          <h2 class="h3">Designed to work as one connected system.</h2>
+          <p style="color:var(--c-steel);margin-top:16px;margin-bottom:20px">
+            Automation technology categories are rarely used in isolation. I/O systems feed controllers, controllers drive HMI panels and
+            edge devices, and industrial Ethernet switching carries the network traffic connecting it all. MGTC reviews requirements
+            across categories so a system is considered as a whole, not as disconnected components.
+          </p>
+          <ul class="app-list">
+            <li><i data-lucide="check" class="lic" />Can be integrated with existing control cabinets and panels</li>
+            <li><i data-lucide="check" class="lic" />Designed to support coordinated control, visualization and networking together</li>
+            <li><i data-lucide="check" class="lic" />Applications may include new builds, retrofits and phased upgrades</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SecHead
+        idx="05"
+        label="Industries & applications"
+        h2="Built for demanding industrial environments."
+        lead="Automation technology from MGTC is intended to support the environments where connected control matters most."
+        tag="SECTORS"
+      />
+      <div class="chip-row" style="margin-bottom:0">
+        {allIndustries.map((i) => <span class="chip">{i}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--c-surface)">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <Eyebrow idx="06" label="Why MGTC" />
+          <h2 class="h2">A practical automation technology partner.</h2>
+          <p class="lead" style="margin-top:18px">
+            The same practical approach MGTC applies across equipment, parts and facility solutions, extended to automation technology.
+          </p>
+        </div>
+        <div class="why-rows">
+          <div class="why-row">
+            <span class="w-idx">A.</span>
+            <div>
+              <h3>One Enquiry Path</h3>
+              <p>Automation technology requirements are reviewed alongside equipment, parts and facility systems, through one point of contact.</p>
+            </div>
+          </div>
+          <div class="why-row">
+            <span class="w-idx">B.</span>
+            <div>
+              <h3>Requirement-Led Review</h3>
+              <p>Share the categories and application details relevant to your project; MGTC reviews the requirement before proposing next steps.</p>
+            </div>
+          </div>
+          <div class="why-row">
+            <span class="w-idx">C.</span>
+            <div>
+              <h3>Connected-System Thinking</h3>
+              <p>Categories are considered together — I/O, control, networking and visualization — not as isolated purchases.</p>
+            </div>
+          </div>
+          <div class="why-row">
+            <span class="w-idx">D.</span>
+            <div>
+              <h3>Practical Communication</h3>
+              <p>Contact MGTC to discuss project requirements by phone, WhatsApp or the enquiry form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:36px">
+        <div>
+          <Eyebrow idx="—" label="Related" />
+          <h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2.2rem)">Related solutions and services</h2>
+        </div>
+      </div>
+      <div class="mini-contact" style="gap:28px;flex-wrap:wrap">
+        <a class="link-arrow" href="/solutions">Warehouse &amp; Facility Solutions <i data-lucide="arrow-right" class="lic"></i></a>
+        <a class="link-arrow" href="/services">Service &amp; Maintenance <i data-lucide="arrow-right" class="lic"></i></a>
+        <a class="link-arrow" href="/contact?type=automation">Contact About Automation Technology <i data-lucide="arrow-right" class="lic"></i></a>
+      </div>
+      <div class="mini-contact" style="margin-top:26px">
+        <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
+        <a href={WA_LINK} target="_blank" rel="noopener"><i data-lucide="message-circle" class="lic"></i>WhatsApp</a>
+        <a href={`mailto:${CONTACT.email}`}><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand ctaHref="/contact?type=automation" ctaLabel="Request an Automation Quote" />
+</BaseLayout>

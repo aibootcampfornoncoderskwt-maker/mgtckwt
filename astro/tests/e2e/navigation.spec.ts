@@ -2,6 +2,15 @@ import { test, expect } from "@playwright/test";
 import { trackErrors } from "./fixtures/helpers";
 
 test.describe("Astro ClientRouter navigation", () => {
+  // The desktop header nav-link is the intended target of these
+  // generic "click an internal link" checks, but a[href="/about"] also
+  // matches the footer and mobile-menu copies of the same link — an
+  // explicit desktop viewport (matching header.spec.ts's pattern)
+  // keeps the header's copy first-and-visible so it resolves
+  // unambiguously, independent of whatever Playwright's own default
+  // viewport happens to be.
+  test.use({ viewport: { width: 1440, height: 900 } });
+
   test("clicking an internal link navigates client-side and updates the title", async ({ page }) => {
     await page.goto("/");
     await page.click('a[href="/about"]');
@@ -69,6 +78,29 @@ test.describe("Legacy hash-router redirects", () => {
     await page.goto("/#/spare-parts?s=batteries");
     await page.waitForURL((url) => url.pathname === "/spare-parts" && url.search === "?s=batteries");
     await expect(page).toHaveURL(/\/spare-parts\?s=batteries$/);
+  });
+
+  test("redirects the legacy automation landing page hash", async ({ page }) => {
+    await page.goto("/#/automation-technology");
+    await page.waitForURL("**/automation-technology");
+    await expect(page).toHaveURL(/\/automation-technology$/);
+  });
+
+  test("redirects every legacy automation category hash", async ({ page }) => {
+    const slugs = [
+      "io-systems",
+      "controllers",
+      "engineering-tools",
+      "touch-panels-hmi",
+      "sensor-actuator-boxes",
+      "industrial-ethernet-switches",
+      "edge-devices-ipcs",
+    ];
+    for (const slug of slugs) {
+      await page.goto(`/#/automation-technology/${slug}`);
+      await page.waitForURL(`**/automation-technology/${slug}`);
+      await expect(page).toHaveURL(new RegExp(`/automation-technology/${slug}$`));
+    }
   });
 
   test("falls back to home for the retired logo-setup route", async ({ page }) => {

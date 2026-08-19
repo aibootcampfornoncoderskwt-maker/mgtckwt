@@ -1,0 +1,26 @@
+---
+// Same card pattern as ProductCard.astro (.p-card) — reused rather than
+// introducing a new card style for this section.
+import type { AutomationCategory } from "../../data/automation";
+import OptimizedImage from "../OptimizedImage.astro";
+
+interface Props {
+  category: AutomationCategory;
+}
+const { category: c } = Astro.props;
+---
+
+<article class="p-card">
+  <a class="p-card-media" href={`/automation-technology/${c.slug}`} aria-label={c.name}>
+    <OptimizedImage src={c.img} alt={c.imageAlt} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+    <span class="p-card-cat mono">Automation Technology</span>
+  </a>
+  <div class="p-card-body">
+    <h3><a href={`/automation-technology/${c.slug}`}>{c.name}</a></h3>
+    <p>{c.shortDescription}</p>
+    <div class="p-card-actions">
+      <a class="link-arrow" href={`/automation-technology/${c.slug}`}>View Category <i data-lucide="arrow-up-right" class="lic"></i></a>
+      <a class="link-quiet" href={`/contact?type=automation&category=${c.slug}`}>Request Quote</a>
+    </div>
+  </div>
+</article>

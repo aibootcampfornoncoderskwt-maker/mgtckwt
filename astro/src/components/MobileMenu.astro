@@ -1,5 +1,6 @@
 ---
 import { CONTACT, WA_LINK } from "../data/contact";
+import { AUTOMATION_CATEGORIES } from "../data/automation";
 ---
 
 <div class="m-menu" id="mobileMenu" aria-hidden="true">
@@ -10,6 +11,7 @@ import { CONTACT, WA_LINK } from "../data/contact";
     >
   </div>
   <nav class="m-menu-nav" aria-label="Mobile">
+    <a class="m-home-link" href="/">Home</a>
     <div class="m-acc">
       <button class="m-acc-btn" aria-expanded="false">Products <i data-lucide="chevron-down" class="lic"></i></button>
       <div class="m-acc-panel">
@@ -27,6 +29,13 @@ import { CONTACT, WA_LINK } from "../data/contact";
           href="/services/preventive-maintenance">Preventive Maintenance</a
         ><a href="/services/conveyor-installation">Conveyor Installation</a><a href="/services/dock-door-service">Dock &amp; Door Service</a
         >
+      </div>
+    </div>
+    <div class="m-acc">
+      <button class="m-acc-btn" aria-expanded="false">Automation <i data-lucide="chevron-down" class="lic"></i></button>
+      <div class="m-acc-panel">
+        <a href="/automation-technology">All Automation Technology</a>
+        {AUTOMATION_CATEGORIES.map((c) => <a href={`/automation-technology/${c.slug}`}>{c.name}</a>)}
       </div>
     </div>
     <div class="m-acc">

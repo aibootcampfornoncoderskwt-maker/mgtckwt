@@ -32,6 +32,14 @@ export const IMG = {
   whsConveyor: "/images/warehouse-conveyor.png",
   whsCctv: "/images/warehouse-cctv.png",
   whsPvc: "/images/warehouse-pvc-curtains.png",
+  autoIO: "/images/automation-io-systems.png",
+  autoControllers: "/images/automation-controllers.png",
+  autoEngineering: "/images/automation-engineering-tools.png",
+  autoHMI: "/images/automation-touch-panels-hmi.png",
+  autoSensor: "/images/automation-sensor-actuator-boxes.png",
+  autoSwitches: "/images/automation-industrial-ethernet-switches.png",
+  autoIPC: "/images/automation-edge-devices-ipcs.png",
+  autoHero: "/images/automation-hero.png",
 } as const;
 
 /** "/images/hero.png" -> "/images/optimized/hero" */
