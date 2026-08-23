@@ -14,8 +14,12 @@ const featured = AUTOMATION_CATEGORIES[0];
   <div class="topbar">
     <div class="container topbar-in">
       <span style="display:flex;gap:22px;align-items:center">
-        <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a>
-        <a href={`mailto:${CONTACT.email}`}><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a>
+        <a href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC at ${CONTACT.phoneDisplay}`}
+          ><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a
+        >
+        <a href={`mailto:${CONTACT.email}`} aria-label="Email MGTC general enquiries"
+          ><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a
+        >
         <span style="display:inline-flex;gap:7px;align-items:center"><i data-lucide="map-pin" class="lic"></i>{CONTACT.loc}</span>
       </span>
       <span class="topbar-right"><span>Equipment · Parts · Service · Systems</span></span>
@@ -51,7 +55,7 @@ const featured = AUTOMATION_CATEGORIES[0];
                   <a href="/products/electric-platform-scissor-lifts">Electric Platform Scissor Lifts</a>
                   <a href="/products/electric-pedestrian-pallet-trucks">Electric Pedestrian Pallet Trucks</a>
                   <a href="/products/electric-stackers">Electric Stackers</a>
-                  <a href="/products/hand-pallet-jacks">Hand Pallet Jacks</a>
+                  <a href="/products/hand-pallet-jacks">Hand Pallet Trucks</a>
                 </div>
               </div>
               <div class="mega-group">
@@ -200,7 +204,7 @@ const featured = AUTOMATION_CATEGORIES[0];
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="header-phone" href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC on ${CONTACT.phone}`}
+      <a class="header-phone" href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC at ${CONTACT.phoneDisplay}`}
         ><i data-lucide="phone" class="lic"></i><span>{CONTACT.phone}</span></a
       >
       <a class="btn btn-primary btn-sm" href="/contact?type=equipment">Request a Quote</a>

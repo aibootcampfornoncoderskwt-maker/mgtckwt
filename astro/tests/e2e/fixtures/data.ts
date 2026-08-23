@@ -4,10 +4,12 @@
 // against the same data module that generated it).
 
 export const CONTACT = {
-  phone: "55570617",
-  tel: "+96555570617",
-  wa: "96555570617",
+  phone: "55570610",
+  phoneDisplay: "+965 5557 0610",
+  tel: "+96555570610",
+  wa: "96555570610",
   email: "info@mgtckw.com",
+  supportEmail: "support@mgtckw.com",
 };
 
 export const WA_LINK_PREFIX = `https://wa.me/${CONTACT.wa}`;

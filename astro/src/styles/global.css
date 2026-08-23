@@ -2559,6 +2559,14 @@ button {
   align-items: flex-start;
   padding: 6px 0;
   font-size: 14px;
+  /* Flex items default to min-width:auto, so a single long unbreakable
+     token (e.g. "support@mgtckw.com") can force this row — and via the
+     shared grid track, the whole .footer-grid — wider than the viewport
+     at narrow widths. min-width:0 lets the item shrink below that; the
+     wrap property lets it actually break the token instead of just
+     clipping/overflowing once it does. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .footer-contact .lic {
   width: 15px;

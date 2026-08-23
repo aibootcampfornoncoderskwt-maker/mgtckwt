@@ -56,7 +56,16 @@ const jsonLd = serviceNode({ url: `${SITE_URL}/services/${s.slug}`, name: s.titl
           </ul>
           <div class="detail-ctas">
             <a class="btn btn-primary" href="/contact?type=service">Request Service <i data-lucide="arrow-right" class="lic"></i></a>
-            <a class="btn btn-outline" href={`tel:${CONTACT.tel}`}>Call {CONTACT.phone}</a>
+            <a class="btn btn-outline" href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC at ${CONTACT.phoneDisplay}`}>
+              Call {CONTACT.phone}
+            </a>
+            <a
+              class="btn btn-outline"
+              href={`mailto:${CONTACT.supportEmail}?subject=Service%20%26%20After-Sales%20Enquiry`}
+              aria-label="Email MGTC Service and After-Sales"
+            >
+              Email Service &amp; After-Sales
+            </a>
           </div>
         </div>
       </div>

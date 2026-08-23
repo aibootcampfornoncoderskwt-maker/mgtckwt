@@ -1,4 +1,18 @@
-import { createIcons, ArrowRight, ArrowUpRight, Check, ChevronDown, FileUp, Mail, MapPin, MessageCircle, Phone, Send, X } from "lucide";
+import {
+  createIcons,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  FileUp,
+  LifeBuoy,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+  X,
+} from "lucide";
 import { onPageLoad } from "./dom";
 
 // Only the icon names actually referenced by data-lucide="..." across the
@@ -12,6 +26,7 @@ const icons = {
   Check,
   ChevronDown,
   FileUp,
+  LifeBuoy,
   Mail,
   MapPin,
   MessageCircle,

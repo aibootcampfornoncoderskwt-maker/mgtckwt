@@ -28,6 +28,22 @@ const ORGANIZATION_NODE = {
   areaServed: { "@type": "Country", name: "Kuwait" },
   description:
     "Material handling equipment, forklift service and maintenance, spare parts, batteries, chargers, industrial tyres, warehouse systems, equipment rental and industrial automation technology in Kuwait.",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "General enquiries",
+      telephone: CONTACT.tel,
+      email: CONTACT.email,
+      areaServed: { "@type": "Country", name: "Kuwait" },
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "Service and after-sales support",
+      telephone: CONTACT.tel,
+      email: CONTACT.supportEmail,
+      areaServed: { "@type": "Country", name: "Kuwait" },
+    },
+  ],
 };
 
 const WEBSITE_NODE = {

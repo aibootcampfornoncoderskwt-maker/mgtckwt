@@ -1,3 +1,5 @@
+import { CONTACT } from "./contact";
+
 export interface Faq {
   q: string;
   a: string;
@@ -18,6 +20,6 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How can I request a quotation?",
-    a: "You can contact MGTC through the quotation form on this website, by phone on 55570617, or by WhatsApp. Our team will review the requirement and coordinate next steps.",
+    a: `You can contact MGTC through the quotation form on this website, by phone on ${CONTACT.phone}, or by WhatsApp. Our team will review the requirement and coordinate next steps.`,
   },
 ];

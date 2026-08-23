@@ -22,12 +22,14 @@ test.describe("Phone, email, and WhatsApp links", () => {
     expect(decodeURIComponent(href ?? "")).toContain("Hello MGTC");
   });
 
-  test("mobile bottom bar call and WhatsApp links are correct", async ({ page }) => {
+  test("mobile call and WhatsApp access are correct (no bottom bar — header phone icon + floating WhatsApp button)", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    const bar = page.locator(".mobile-bar");
-    await expect(bar.locator(`a[href="tel:${CONTACT.tel}"]`)).toHaveCount(1);
-    const waHref = await bar.locator("a").nth(1).getAttribute("href");
+    await expect(page.locator(".mobile-bar")).toHaveCount(0);
+    await expect(page.locator(".header-phone")).toHaveAttribute("href", `tel:${CONTACT.tel}`);
+    const waHref = await page.locator(".wa-float").getAttribute("href");
     expect(waHref).toContain(WA_LINK_PREFIX);
   });
 

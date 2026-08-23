@@ -72,9 +72,13 @@ test.describe("Request a Quote CTA always has a reachable equivalent", () => {
     await expect(page.locator(".header-actions .btn-sm")).toBeVisible();
   });
 
-  test("mobile bottom bar provides the equivalent CTA at <=430px", async ({ page }) => {
+  test("reachable via the mobile menu drawer at <=430px (no bottom bar; header copy is hidden there as redundant)", async ({
+    page,
+  }) => {
     await page.goto("/automation-technology");
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator(".mobile-bar .mb-quote")).toBeVisible();
+    await expect(page.locator(".mobile-bar")).toHaveCount(0);
+    await page.click("#burger");
+    await expect(page.locator("#mobileMenu .m-act-quote")).toBeVisible();
   });
 });

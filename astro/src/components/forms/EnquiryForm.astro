@@ -1,4 +1,6 @@
 ---
+import { CONTACT } from "../../data/contact";
+
 interface FieldSpec {
   name: string;
   label: string;
@@ -33,7 +35,7 @@ const fields: FieldSpec[] =
     ? [
         { name: "fullname", label: "Full Name", type: "text", required: true, placeholder: "Your name" },
         { name: "company", label: "Company Name", type: "text", placeholder: "Company" },
-        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "e.g. 55570617" },
+        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: `e.g. ${CONTACT.phone}` },
         { name: "email", label: "Email", type: "email", required: true, placeholder: "name@company.com" },
         {
           name: "eqtype",
@@ -64,7 +66,7 @@ const fields: FieldSpec[] =
     : [
         { name: "fullname", label: "Full Name", type: "text", required: true, placeholder: "Your name" },
         { name: "company", label: "Company", type: "text", placeholder: "Company" },
-        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "e.g. 55570617" },
+        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: `e.g. ${CONTACT.phone}` },
         { name: "email", label: "Email", type: "email", required: true, placeholder: "name@company.com" },
         { name: "subject", label: "Subject", type: "text", required: true, placeholder: "e.g. Forklift maintenance enquiry", full: true },
         { name: "message", label: "Message", type: "textarea", required: true, placeholder: "Describe your requirement…", full: true },

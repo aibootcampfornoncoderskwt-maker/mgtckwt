@@ -64,7 +64,9 @@ import { AUTOMATION_CATEGORIES } from "../data/automation";
     </div>
   </nav>
   <div class="m-menu-actions">
-    <a class="m-act-call" href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic" style="width:16px;height:16px"></i>Call MGTC</a>
+    <a class="m-act-call" href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC at ${CONTACT.phoneDisplay}`}
+      ><i data-lucide="phone" class="lic" style="width:16px;height:16px"></i>Call MGTC</a
+    >
     <a class="m-act-wa" href={WA_LINK}><i data-lucide="message-circle" class="lic" style="width:16px;height:16px"></i>WhatsApp</a>
     <a class="m-act-quote" href="/contact?type=equipment">Request a Quote</a>
   </div>

@@ -4,6 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import OptimizedImage from "../../components/OptimizedImage.astro";
 import { SERVICES } from "../../data/services";
+import { CONTACT } from "../../data/contact";
 import { SITE_URL } from "../../data/site";
 import { collectionPageNode } from "../../data/schema";
 
@@ -24,6 +25,15 @@ const jsonLd = collectionPageNode({
       <h1 class="h1">Industrial Service &amp; Maintenance</h1>
       <p class="lead">
         Forklift service, preventive maintenance, equipment repair and industrial facility services — coordinated through one team.
+      </p>
+      <p class="mono" style="margin-top:18px;display:flex;align-items:center;gap:8px;color:var(--c-steel)">
+        <i data-lucide="life-buoy" class="lic" style="width:14px;height:14px;color:var(--c-orange)"></i>
+        Service &amp; After-Sales:{" "}
+        <a
+          href={`mailto:${CONTACT.supportEmail}?subject=Service%20%26%20After-Sales%20Enquiry`}
+          aria-label="Email MGTC Service and After-Sales"
+          style="color:var(--c-blue)">{CONTACT.supportEmail}</a
+        >
       </p>
     </div>
   </section>
