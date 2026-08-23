@@ -26,7 +26,12 @@ function initHero(): void {
         { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power3.inOut" },
         0.5,
       )
-      .fromTo(".hero-media img", { scale: 1.06 }, { scale: 1, duration: 1.6, ease: "power2.out" }, 0.6)
+      // Targets the clip wrapper, not the (now three, stacked) slide
+      // images — each slide image owns its own independent
+      // crossfade/zoom transform (see hero-carousel.ts); animating the
+      // shared wrapper instead means this entrance zoom and the
+      // mousemove parallax below never fight that per-slide transform.
+      .fromTo(".hero-media-clip", { scale: 1.06 }, { scale: 1, duration: 1.6, ease: "power2.out" }, 0.6)
       .fromTo('[data-hero="trust"]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 1.3);
   }
 
@@ -49,7 +54,7 @@ function initHero(): void {
       const r = media.getBoundingClientRect();
       const dx = ((evt.clientX - r.left) / r.width - 0.5) * 6;
       const dy = ((evt.clientY - r.top) / r.height - 0.5) * 4;
-      gsap.to(".hero-media img", { x: dx, y: dy, duration: 0.6, ease: "power2.out" });
+      gsap.to(".hero-media-clip", { x: dx, y: dy, duration: 0.6, ease: "power2.out" });
     });
   }
 }

@@ -3,9 +3,11 @@ Generates responsive WebP/AVIF/PNG delivery variants from the archived
 original PNGs in src/assets/images/ into public/images/optimized/.
 
 The originals are never modified or deleted — this script only reads
-them. Every source image in this project is a square 1024x1024 photo,
-so resizing to smaller square widths preserves the exact crop and
-aspect ratio; only pixel resolution changes.
+them. Most source images in this project are square 1024x1024 photos,
+but this isn't a hard requirement (e.g. the 5:4 hero carousel photos) —
+every resize is height-scaled from the source's own aspect ratio, so a
+square source still lands on square variants and a non-square source
+is never stretched or force-cropped to square.
 """
 import os
 from pathlib import Path
@@ -35,7 +37,8 @@ for src_path in sorted(SRC_DIR.glob("*.png")):
     variant_sizes = {}
 
     for w in WIDTHS:
-        resized = im.resize((w, w), Image.LANCZOS)
+        h = round(w * orig_h / orig_w)
+        resized = im.resize((w, h), Image.LANCZOS)
 
         webp_path = OUT_DIR / f"{name}-{w}.webp"
         resized.save(webp_path, "WEBP", quality=WEBP_QUALITY, method=6)
@@ -49,7 +52,8 @@ for src_path in sorted(SRC_DIR.glob("*.png")):
     # visible quality loss from the source at that resolution) and
     # optimized — used only by <picture>'s final <img> fallback for
     # browsers that support neither AVIF nor WebP source.
-    fallback = im.resize((PNG_FALLBACK_WIDTH, PNG_FALLBACK_WIDTH), Image.LANCZOS)
+    fallback_h = round(PNG_FALLBACK_WIDTH * orig_h / orig_w)
+    fallback = im.resize((PNG_FALLBACK_WIDTH, fallback_h), Image.LANCZOS)
     png_path = OUT_DIR / f"{name}-{PNG_FALLBACK_WIDTH}.png"
     fallback.save(png_path, "PNG", optimize=True)
     variant_sizes[png_path.name] = png_path.stat().st_size

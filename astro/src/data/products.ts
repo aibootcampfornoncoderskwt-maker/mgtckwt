@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
     title: "Internal Combustion Forklifts",
     cat: "Forklifts",
     tags: ["forklifts"],
-    img: IMG.hero,
+    img: IMG.eqForkliftIC,
     short: "IC counterbalance trucks for demanding lifting and transport tasks.",
     overview:
       "Internal combustion counterbalance forklifts cover a wide range of lifting and transport requirements where electric trucks are not preferred. MGTC supports IC forklift supply alongside maintenance and spare parts for continued operation.",
@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     title: "Electric Counterbalance Trucks",
     cat: "Electric Equipment",
     tags: ["forklifts", "electric"],
-    img: IMG.eqForklift,
+    img: IMG.eqForkliftElectricCounterbalance,
     short: "Electric counterbalance forklifts for quiet, emission-free indoor operation.",
     overview:
       "Electric counterbalance trucks deliver familiar forklift capability without exhaust emissions — suited to indoor warehouses, food-grade environments and mixed fleets that value quiet, clean operation.",
@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
     title: "Electric Tri-Lateral Stackers / VNA",
     cat: "Reach Trucks",
     tags: ["reach", "stackers", "electric"],
-    img: IMG.solMaterial,
+    img: IMG.eqTriLateral,
     short: "Very narrow aisle tri-lateral stackers for high-density storage.",
     overview:
       "Tri-lateral stackers operate in very narrow aisle configurations, supporting high-density storage while keeping access to individual pallet positions. A strong option where warehouse space is at a premium.",
@@ -116,10 +116,10 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "hand-pallet-jacks",
-    title: "Hand Pallet Jacks",
+    title: "Hand Pallet Trucks",
     cat: "Pallet Trucks",
     tags: ["pallet"],
-    img: IMG.eqPallet,
+    img: IMG.eqPalletHand,
     short: "Manual hand pallet jacks — dependable, low-maintenance pallet movement.",
     overview:
       "Hand pallet jacks remain the simplest and most economical way to move pallets over short distances. MGTC supplies hand pallet jacks and supports them with service components and parts.",

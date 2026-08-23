@@ -16,7 +16,7 @@ export const SERVICES: Service[] = [
     slug: "forklift-service",
     title: "Forklift Service & Repair",
     group: "Forklift Services",
-    img: IMG.svcRepair,
+    img: IMG.svcForkliftRepair,
     intro:
       "MGTC provides servicing and repair support for electric, diesel and LPG forklifts — helping operations keep their fleets available and productive.",
     covers: [
@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
     slug: "dock-door-service",
     title: "Industrial Dock & Door Service",
     group: "Industrial Services",
-    img: IMG.dock,
+    img: IMG.svcDockDoor,
     intro: "Servicing and maintenance support for industrial dock equipment and doors, keeping loading bays operational.",
     covers: ["Dock leveler inspection and servicing", "Industrial door servicing", "Preventive checks", "Dock area repair support"],
     apps: ["Loading docks and bays", "Distribution facilities", "Industrial warehouses"],
@@ -98,7 +98,7 @@ export const SERVICES: Service[] = [
     slug: "building-management-systems",
     title: "Building Management Systems",
     group: "Industrial Services",
-    img: IMG.solFacility,
+    img: IMG.svcBMS,
     intro: "Smart building monitoring and management solutions supporting day-to-day facility operations.",
     covers: ["System scope review", "BMS installation support", "Monitoring of building services", "Integration with facility operations"],
     apps: ["Commercial buildings", "Industrial facilities", "Facility management teams"],

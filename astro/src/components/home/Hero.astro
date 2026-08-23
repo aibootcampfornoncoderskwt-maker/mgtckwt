@@ -2,6 +2,29 @@
 import { IMG } from "../../data/images";
 import { CONTACT } from "../../data/contact";
 import OptimizedImage from "../OptimizedImage.astro";
+
+// Three-image hero carousel. Order matters (material handling ->
+// automation -> after-sales -> loops back) — see src/scripts/hero-carousel.ts
+// for the rotation/pause/cleanup logic and global.css's "HERO CAROUSEL"
+// section for the crossfade/zoom. Only the first slide is eager/high
+// priority; it's also the one preloaded from index.astro.
+const slides = [
+  {
+    img: IMG.heroMaterialHandling,
+    alt: "Modern forklift handling palletized goods inside a high-bay warehouse",
+    dotLabel: "Show material handling image",
+  },
+  {
+    img: IMG.heroWarehouseAutomation,
+    alt: "Automated warehouse transport system moving palletized goods",
+    dotLabel: "Show warehouse automation image",
+  },
+  {
+    img: IMG.heroAfterSalesService,
+    alt: "Service technicians inspecting and maintaining an industrial forklift",
+    dotLabel: "Show maintenance and after-sales image",
+  },
+];
 ---
 
 <section class="hero">
@@ -29,14 +52,36 @@ import OptimizedImage from "../OptimizedImage.astro";
       </div>
     </div>
     <div class="hero-media">
-      <div class="hero-media-clip" data-hero="clip">
-        <OptimizedImage
-          src={IMG.hero}
-          alt="Forklift operating inside a large warehouse aisle with tall pallet racking"
-          loading="eager"
-          fetchpriority="high"
-          sizes="(min-width: 1024px) 52vw, 100vw"
-        />
+      <div class="hero-media-clip" data-hero="clip" data-hero-carousel>
+        {
+          slides.map((s, i) => (
+            <div class:list={["hero-slide", { "is-active": i === 0 }]} data-slide={i} aria-hidden={i === 0 ? undefined : "true"}>
+              <OptimizedImage
+                src={s.img}
+                alt={s.alt}
+                class="hero-slide-img"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : undefined}
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                width={640}
+                height={512}
+              />
+            </div>
+          ))
+        }
+        <div class="hero-dots" data-hero-dots role="group" aria-label="Hero image selector">
+          {
+            slides.map((s, i) => (
+              <button
+                type="button"
+                class:list={["hero-dot", { "is-active": i === 0 }]}
+                data-dot={i}
+                aria-current={i === 0 ? "true" : undefined}
+                aria-label={s.dotLabel}
+              />
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>

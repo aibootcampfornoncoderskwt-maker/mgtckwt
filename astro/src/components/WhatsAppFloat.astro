@@ -1,12 +1,6 @@
 ---
-import { CONTACT, WA_LINK } from "../data/contact";
+import { WA_LINK } from "../data/contact";
 ---
-
-<div class="mobile-bar" role="navigation" aria-label="Quick actions">
-  <a href={`tel:${CONTACT.tel}`}><i data-lucide="phone" class="lic"></i>Call</a>
-  <a href={WA_LINK}><i data-lucide="message-circle" class="lic"></i>WhatsApp</a>
-  <a class="mb-quote" href="/contact?type=equipment">Request Quote</a>
-</div>
 
 <a class="wa-float" href={WA_LINK} aria-label="Chat with MGTC on WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"

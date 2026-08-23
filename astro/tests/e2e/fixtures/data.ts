@@ -110,3 +110,6 @@ export const DESKTOP_NAV_MIN_WIDTH = 1350;
 // bug is about header height-collapse geometry, not nav layout, so it
 // must be verified on both sides of that unrelated boundary.
 export const HEADER_SCROLL_WIDTHS = [1600, 1440, 1350, 1349, 1280, 1180, 1024, 768, 430, 390, 360];
+
+// The exact breakpoint set specified for the hero image carousel.
+export const HERO_CAROUSEL_WIDTHS = [1440, 1350, 1024, 768, 430, 390, 360, 320];

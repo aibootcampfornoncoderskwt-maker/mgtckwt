@@ -12,28 +12,28 @@ import { webPageNode } from "../data/schema";
 const blocks = [
   {
     id: "forklift-parts",
-    img: IMG.solParts,
+    img: IMG.partsForkliftAssortment,
     alt: "Forklift spare parts on a workbench",
     title: "Forklift Spare Parts",
     desc: "Service and repair components for material handling equipment. Submit your equipment type and part requirement and our team will review the enquiry.",
   },
   {
     id: "batteries",
-    img: IMG.partsBattery,
+    img: IMG.partsBatteryGrid,
     alt: "Forklift traction battery on a hoist",
     title: "Forklift Batteries",
     desc: "Traction battery supply and support for electric forklifts and warehouse equipment. Share your truck details to check suitability.",
   },
   {
     id: "chargers",
-    img: IMG.partsCharger,
+    img: IMG.partsChargerBay,
     alt: "Battery charger units in a charging bay",
     title: "Forklift Chargers",
     desc: "Battery charging equipment for electric material handling fleets, supporting charging bays and daily operation.",
   },
   {
     id: "tyres",
-    img: IMG.partsTyre,
+    img: IMG.partsTyreLineup,
     alt: "Industrial forklift tyres",
     title: "Industrial Tyres",
     desc: "Industrial tyres for forklifts and material handling equipment, reviewed against your operating surface and equipment type.",
@@ -67,7 +67,7 @@ const jsonLd = webPageNode({ url: `${SITE_URL}/spare-parts`, name: title, descri
       {
         blocks.map((b) => (
           <div class="part-block" id={`sp-${b.id}`}>
-            <div class="pb-media">
+            <div class={`pb-media${b.id === "components" ? " pb-media--fit" : ""}`}>
               <OptimizedImage src={b.img} alt={b.alt} sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
             <div>
