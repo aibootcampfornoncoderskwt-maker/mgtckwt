@@ -38,6 +38,13 @@ const ORGANIZATION_NODE = {
     },
     {
       "@type": "ContactPoint",
+      contactType: "Sales enquiries",
+      telephone: CONTACT.salesTel,
+      email: CONTACT.email,
+      areaServed: { "@type": "Country", name: "Kuwait" },
+    },
+    {
+      "@type": "ContactPoint",
       contactType: "Service and after-sales support",
       telephone: CONTACT.tel,
       email: CONTACT.supportEmail,

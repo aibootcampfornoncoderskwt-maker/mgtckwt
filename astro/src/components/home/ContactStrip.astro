@@ -23,6 +23,15 @@ import { CONTACT, WA_LINK } from "../../data/contact";
             </div>
           </div>
           <div class="cs-row">
+            <i data-lucide="phone-call" class="lic"></i><div>
+              <span class="k">Sales Enquiries</span><a
+                class="v"
+                href={`tel:${CONTACT.salesTel}`}
+                aria-label={`Call MGTC sales at ${CONTACT.salesPhoneDisplay}`}>{CONTACT.salesPhoneDisplay}</a
+              >
+            </div>
+          </div>
+          <div class="cs-row">
             <i data-lucide="mail" class="lic"></i><div>
               <span class="k">Email</span><a class="v" href={`mailto:${CONTACT.email}`} aria-label="Email MGTC general enquiries"
                 >{CONTACT.email}</a

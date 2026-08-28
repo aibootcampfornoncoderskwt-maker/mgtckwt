@@ -24,6 +24,9 @@ import { AUTOMATION_CATEGORIES } from "../data/automation";
           <a href={`tel:${CONTACT.tel}`} aria-label={`Call MGTC at ${CONTACT.phoneDisplay}`}
             ><i data-lucide="phone" class="lic"></i>{CONTACT.phone}</a
           >
+          <a href={`tel:${CONTACT.salesTel}`} aria-label={`Call MGTC sales at ${CONTACT.salesPhoneDisplay}`}
+            ><i data-lucide="phone-call" class="lic"></i>Sales Enquiries: {CONTACT.salesPhone}</a
+          >
           <a href={`mailto:${CONTACT.email}`} aria-label="Email MGTC general enquiries"
             ><i data-lucide="mail" class="lic"></i>{CONTACT.email}</a
           >
