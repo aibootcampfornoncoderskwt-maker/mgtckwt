@@ -21,6 +21,8 @@ export const IMG = {
   partsBatteryGrid: "/images/parts-battery-grid.png",
   partsChargerBay: "/images/parts-charger-bay.png",
   eqForklift: "/images/equipment-electric-forklift.png",
+  eqForkliftLPG: "/images/equipment-lpg-forklift.png",
+  svcConveyorInstallation: "/images/service-conveyor-installation.png",
   eqForkliftElectricCounterbalance: "/images/equipment-electric-counterbalance.png",
   eqForkliftIC: "/images/equipment-ic-forklift.png",
   eqReach: "/images/equipment-reach-truck.png",

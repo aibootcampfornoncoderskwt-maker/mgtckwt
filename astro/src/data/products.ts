@@ -30,7 +30,7 @@ export const PRODUCTS: Product[] = [
     title: "LPG / Petrol Forklift Trucks",
     cat: "Forklifts",
     tags: ["forklifts"],
-    img: IMG.solMaterial,
+    img: IMG.eqForkliftLPG,
     short: "LPG and petrol forklift trucks offering flexible indoor–outdoor operation.",
     overview:
       "LPG and petrol powered forklift trucks balance power and flexibility for operations that move between indoor and outdoor areas. MGTC supports LPG forklift requirements together with servicing and parts coverage for these trucks.",

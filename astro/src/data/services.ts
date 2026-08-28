@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
     slug: "conveyor-installation",
     title: "Warehouse Conveyor Installation",
     group: "Industrial Services",
-    img: IMG.whsConveyor,
+    img: IMG.svcConveyorInstallation,
     intro:
       "Supply and installation of warehouse conveyor systems supporting the movement of goods between receiving, storage and dispatch.",
     covers: [
